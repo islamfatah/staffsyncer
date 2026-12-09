@@ -1,5 +1,6 @@
 "use client";
 import { useActionState, useEffect, useState, useTransition } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import { CONTRACTS, LEVELS, SKILLS, type Employee } from "@/lib/types";
 import { IconTrash } from "@/components/icons";
 import { deleteEmployee, inviteEmployee, saveEmployee, type FormState } from "./actions";
@@ -184,7 +185,7 @@ function EmployeeForm({ employee, onDone }: { employee: Employee | null; onDone:
         )}
         {state.error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{state.error}</p>}
         {state.message && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm">{state.message}</p>}
-        <button disabled={pending} className="btn btn-primary h-12">{pending ? "Opslaan…" : employee ? "Opslaan" : "Opslaan & uitnodigen"}</button>
+        <button disabled={pending} className="btn btn-primary h-12">{pending ? <LoadingDots /> : employee ? "Opslaan" : "Opslaan & uitnodigen"}</button>
         {employee && <button type="button" onClick={onDone} className="text-sm font-semibold text-muted">Annuleren</button>}
       </form>
     </aside>

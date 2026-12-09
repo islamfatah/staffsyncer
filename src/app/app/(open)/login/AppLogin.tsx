@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -50,7 +51,7 @@ export function AppLogin() {
         <div className="flex flex-col gap-1.5"><label htmlFor="a-mail" className="label">E-mailadres</label><input id="a-mail" name="email" type="email" autoComplete="email" required className="input h-[50px] rounded-xl border-[1.5px] text-base" /></div>
         <div className="flex flex-col gap-1.5"><label htmlFor="a-pw" className="label">Wachtwoord</label><input id="a-pw" name="password" type="password" autoComplete="current-password" required className="input h-[50px] rounded-xl border-[1.5px] text-base" /></div>
         {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}
-        <button disabled={busy} className="btn btn-primary mt-1 h-[52px] rounded-xl text-[17px]">{busy ? "Bezig…" : "Inloggen"}</button>
+        <button disabled={busy} className="btn btn-primary mt-1 h-[52px] rounded-xl text-[17px]">{busy ? <LoadingDots /> : "Inloggen"}</button>
         <Link href="/inloggen" className="self-center p-2.5 text-sm font-semibold">Wachtwoord vergeten?</Link>
         <div className="mt-auto flex items-center gap-2.5 rounded-xl bg-brand-50 px-3.5 py-3 text-[13px]">
           <span>Nog geen app? <Link href="/app/installeren" className="font-bold text-brand-700">Zet hem op je beginscherm</Link></span>

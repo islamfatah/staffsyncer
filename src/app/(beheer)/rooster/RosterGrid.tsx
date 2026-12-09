@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import { useRouter } from "next/navigation";
 import { DAY_SHORT, hhmm, shortDate } from "@/lib/dates";
 import type { ShiftType } from "@/lib/types";
@@ -61,7 +62,7 @@ export function RosterGrid({ weekStart, days, rows, employees, busy, unpublished
             })
           }
         >
-          <IconSparkle /> {pending ? "Bezig…" : "Laat AI het rooster invullen"}
+          {pending ? <LoadingDots /> : <><IconSparkle /> Laat AI het rooster invullen</>}
         </button>
         <button className="btn btn-outline" disabled={pending || unpublished === 0} onClick={() =>
             start(async () => {

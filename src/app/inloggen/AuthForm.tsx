@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -92,7 +93,7 @@ export function AuthForm() {
               <Field id="l-mail" label="E-mailadres" name="email" type="email" autoComplete="email" />
               <Field id="l-pw" label="Wachtwoord" name="password" type="password" autoComplete="current-password" />
               {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}
-              <button disabled={busy} className="btn btn-primary h-[52px] text-[17px] font-extrabold">{busy ? "Bezig…" : "Inloggen"}</button>
+              <button disabled={busy} className="btn btn-primary h-[52px] text-[17px] font-extrabold">{busy ? <LoadingDots /> : "Inloggen"}</button>
               <ForgotPassword />
               <p className="text-center text-sm text-muted">Medewerker? Log in via de <Link href="/app/login" className="font-bold text-brand-700">StaffSyncer-app</Link>.</p>
             </form>
@@ -111,7 +112,7 @@ export function AuthForm() {
                 <span>Ik ga akkoord met de <Link href="/voorwaarden" target="_blank" className="font-bold text-brand-700 underline">voorwaarden</Link> en de <Link href="/privacy" target="_blank" className="font-bold text-brand-700 underline">privacyverklaring</Link></span>
               </label>
               {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}
-              <button disabled={busy} className="btn btn-primary h-[52px] text-[17px] font-extrabold">{busy ? "Bezig…" : "Account aanmaken"}</button>
+              <button disabled={busy} className="btn btn-primary h-[52px] text-[17px] font-extrabold">{busy ? <LoadingDots /> : "Account aanmaken"}</button>
             </form>
           )}
         </div>

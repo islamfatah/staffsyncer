@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/Logo";
@@ -54,7 +55,7 @@ export function SetPassword() {
         <div className="flex flex-col gap-1.5"><label htmlFor="pw" className="label">Nieuw wachtwoord</label><input id="pw" name="password" type="password" autoComplete="new-password" required className="input h-[50px] rounded-xl border-[1.5px]" /></div>
         <div className="flex flex-col gap-1.5"><label htmlFor="pw2" className="label">Nog een keer</label><input id="pw2" name="password2" type="password" autoComplete="new-password" required className="input h-[50px] rounded-xl border-[1.5px]" /></div>
         {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}
-        <button disabled={busy} className="btn btn-primary h-[52px] rounded-xl text-[17px]">{busy ? "Opslaan…" : "Opslaan en verder"}</button>
+        <button disabled={busy} className="btn btn-primary h-[52px] rounded-xl text-[17px]">{busy ? <LoadingDots /> : "Opslaan en verder"}</button>
       </form>
     </div>
   );
