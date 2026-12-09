@@ -373,3 +373,14 @@ create policy ady_self on availability_days for all
 drop policy if exists aw_self on availability_weekly;
 drop policy if exists aw_self_read on availability_weekly;
 create policy aw_self_read on availability_weekly for select using (employee_id = my_employee_id());
+
+-- ---------------------------------------------------------------------
+-- Alleen de beheerder wijzigt beschikbaarheid
+-- ---------------------------------------------------------------------
+drop policy if exists ady_self on availability_days;
+drop policy if exists ady_self_read on availability_days;
+create policy ady_self_read on availability_days for select using (employee_id = my_employee_id());
+
+drop policy if exists ad_self on availability_dates;
+drop policy if exists ad_self_read on availability_dates;
+create policy ad_self_read on availability_dates for select using (employee_id = my_employee_id());

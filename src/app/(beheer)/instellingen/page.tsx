@@ -99,7 +99,6 @@ export default async function InstellingenPage() {
             <T name="allow_freelancers" label="AI mag freelancers inplannen" on={rules?.allow_freelancers ?? true} />
             <T name="notify_new_roster" label="Team krijgt melding bij een nieuw rooster" on={rules?.notify_new_roster ?? true} />
             <T name="notify_reminder" label="Herinnering 12 uur voor de dienst" on={rules?.notify_reminder ?? true} />
-            <T name="notify_availability" label="Bericht als iemand beschikbaarheid wijzigt" on={rules?.notify_availability ?? true} />
             <T name="notify_weekly" label="Wekelijkse samenvatting per e-mail" on={rules?.notify_weekly ?? false} />
           </div>
           <SubmitButton className="btn btn-primary mt-3">Opslaan</SubmitButton>

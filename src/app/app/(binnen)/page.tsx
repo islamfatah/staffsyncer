@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PushToggle } from "@/components/PushToggle";
 import { requireEmployee } from "@/lib/session";
 import { DAY_SHORT, addDays, hhmm, isoWeekNumber, shiftHours, shortDate, todayISO, weekStartOf, weekdayIndex } from "@/lib/dates";
@@ -81,7 +80,7 @@ export default async function MijnRooster() {
             </div>
           );
         })}
-        <Link href="/app/beschikbaarheid" className="mt-2 rounded-[14px] bg-brand-50 px-4 py-3 text-sm font-semibold text-ink">Vrij nodig of vakantie? Geef je beschikbaarheid door →</Link>
+        <p className="mt-2 rounded-[14px] bg-brand-50 px-4 py-3 text-sm font-semibold text-ink">Vrij nodig of vakantie? Vraag het aan je leidinggevende.</p>
       </div>
     </Header>
   );

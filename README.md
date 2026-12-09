@@ -13,7 +13,7 @@ AI-personeelsplanning voor tankstations en winkels. Gebouwd met Next.js 16, Supa
 | Diensten & bezetting | `/bezetting` | Diensten en tijden, personen per dienst per dag, regels, uitzonderingen |
 | Beschikbaarheid | `/beschikbaarheid` | Vaste week en maandkalender per medewerker |
 | Instellingen | `/instellingen` | Locatie, beheerder, bedrijfsgegevens, planningsregels, meldingen, proefperiode |
-| Medewerker-app | `/app` | Eigen rooster, beschikbaarheid doorgeven, profiel. Installeerbaar via de browser (PWA) |
+| Medewerker-app | `/app` | Eigen rooster (alleen bekijken), meldingen, profiel. Installeerbaar via de browser (PWA) |
 
 **De planner** (`src/lib/planner.ts`) vult open diensten in. Hij houdt rekening met:
 
@@ -84,7 +84,6 @@ Medewerkers zetten meldingen aan in de app, onder Rooster of Profiel. Daarna kri
 - een melding als jij het rooster publiceert
 - een herinnering 12 uur voor hun dienst, via de Netlify-functie `netlify/functions/shift-reminders.mts` die elk uur draait
 
-Beheerders krijgen een melding als iemand vrij of vakantie doorgeeft.
 
 Nodig:
 
@@ -98,7 +97,8 @@ Op iPhone werkt het alleen als de app op het beginscherm staat (iOS 16.4+). Op A
 Heb je `schema.sql` al eerder gedraaid? Draai dan de updates op volgorde in de SQL Editor. Ze zijn veilig om opnieuw te draaien.
 
 - `002_pushmeldingen.sql`
-- `003_beschikbaarheid_per_dag.sql`: medewerkers geven alleen dagen door, diensten kiest de beheerder
+- `003_beschikbaarheid_per_dag.sql`: beschikbaarheid per dag
+- `004_alleen_beheerder_beschikbaarheid.sql`: alleen de beheerder wijzigt beschikbaarheid
 
 ## Lokaal draaien
 
