@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { LoadingDots } from "@/components/LoadingDots";
 import { useRouter } from "next/navigation";
-import { DAY_SHORT, hhmm, shortDate } from "@/lib/dates";
+import { DAY_SHORT, hhmm, shortDate, weekdayIndex } from "@/lib/dates";
 import type { ShiftType } from "@/lib/types";
 import { IconSparkle, IconX } from "@/components/icons";
 import { addAssignmentAction, fillWeekAction, publishWeekAction, removeAssignmentAction, undoAiAction } from "./actions";
@@ -114,11 +114,11 @@ export function RosterGrid({ weekStart, days, rows, employees, busy, unpublished
           <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-warn" />Nog niet gepubliceerd</span>
         </div>
         <div className="overflow-x-auto">
-          <div className="grid min-w-[920px]" style={{ gridTemplateColumns: "140px repeat(7, minmax(112px, 1fr))" }}>
+          <div className="grid" style={{ gridTemplateColumns: `140px repeat(${days.length}, minmax(${days.length === 1 ? 220 : 112}px, 1fr))`, minWidth: days.length === 1 ? 360 : 920 }}>
             <div className="bg-ink px-3.5 py-3 text-xs font-semibold uppercase tracking-wider text-white">Dienst</div>
-            {days.map((d, i) => (
+            {days.map((d) => (
               <div key={d} className="border-l border-ink-700 bg-ink px-3 py-2.5 text-white">
-                <div className="font-condensed text-lg font-bold">{DAY_SHORT[i]}</div>
+                <div className="font-condensed text-lg font-bold">{DAY_SHORT[weekdayIndex(d)]}</div>
                 <div className="text-xs text-[#A3ABB8]">{shortDate(d)}</div>
               </div>
             ))}

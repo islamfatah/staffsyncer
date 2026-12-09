@@ -25,8 +25,8 @@ export interface WeekData {
   rules: PlanningRules | null;
 }
 
-export async function loadWeek(supabase: SupabaseClient, locationId: string, weekStart: string): Promise<WeekData> {
-  const weekEnd = addDays(weekStart, 6);
+export async function loadWeek(supabase: SupabaseClient, locationId: string, weekStart: string, numDays = 7): Promise<WeekData> {
+  const weekEnd = addDays(weekStart, numDays - 1);
   const [shifts, employees, requirements, exceptions, assignments, rules] = await Promise.all([
     supabase.from("shift_types").select("*").eq("location_id", locationId).order("sort").order("start_time"),
     supabase.from("employees").select("*").eq("location_id", locationId).order("full_name"),
