@@ -43,7 +43,7 @@ export async function POST(req: Request) {
   const weekStart = weekStartOf(body!.weekStart!);
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    return NextResponse.json({ reply: "De AI-chat is nog niet gekoppeld. Zet ANTHROPIC_API_KEY in je omgevingsvariabelen. Tot die tijd kun je de knop 'Laat AI het rooster invullen' gebruiken.", changed: false });
+    return streamOf([{ type: "text", text: "De AI-chat is nog niet gekoppeld. Zet ANTHROPIC_API_KEY in je omgevingsvariabelen. Tot die tijd kun je de knop 'Laat AI het rooster invullen' gebruiken." }, { type: "done", changed: false }]);
   }
 
   const { data: loc } = await supabase.from("locations").select("id, name").eq("org_id", profile.org_id).order("created_at").limit(1).single();
@@ -73,58 +73,80 @@ export async function POST(req: Request) {
   };
 
   const client = new Anthropic();
-  let changed = false;
   let ctx = await buildContext();
-  const system = `Je bent de planningsassistent van StaffSyncer, roostersoftware voor tankstations en winkels. Je praat informeel Nederlands, kort en duidelijk. Je helpt de beheerder met het rooster. Je kunt tools gebruiken om het rooster in te vullen, AI-planning ongedaan te maken en afwezigheid vast te leggen. Verzin geen medewerkers of diensten. Na het invullen vat je kort samen wat er gebeurd is en herinner je de beheerder eraan om te publiceren. Gebruik geen markdown-koppen; korte opsommingen met • mogen.\n\nHuidige gegevens:\n${ctx.text}`;
-
+  const system = `Je bent de planningsassistent van StaffSyncer, roostersoftware voor tankstations en winkels. Je praat informeel Nederlands, kort en duidelijk. Je helpt de beheerder met het rooster. Je kunt tools gebruiken om het rooster in te vullen, AI-planning ongedaan te maken en afwezigheid vast te leggen. Verzin geen medewerkers of diensten. Na het invullen vat je kort samen wat er gebeurd is en herinner je de beheerder eraan om te publiceren. Gebruik geen markdown-koppen of sterretjes; korte opsommingen met • mogen.\n\nHuidige gegevens:\n${ctx.text}`;
   const convo: Anthropic.MessageParam[] = messages.map((m) => ({ role: m.role, content: m.content }));
-  let reply = "";
-  try {
-    for (let round = 0; round < 4; round++) {
-      const res = await client.messages.create({
-        model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-        max_tokens: 1000,
-        system,
-        tools: TOOLS,
-        messages: convo,
-      });
-      const text = res.content.filter((b): b is Anthropic.TextBlock => b.type === "text").map((b) => b.text).join("\n");
-      const uses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
-      if (res.stop_reason !== "tool_use" || !uses.length) {
-        reply = text;
-        break;
+
+  const TOOL_LABEL: Record<string, string> = { run_planner: "Rooster invullen…", undo_ai: "AI-planning weghalen…", mark_unavailable: "Afwezigheid opslaan…" };
+  const encoder = new TextEncoder();
+
+  const responseStream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (obj: unknown) => controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+      let changed = false;
+      try {
+        for (let round = 0; round < 4; round++) {
+          const stream = client.messages.stream({
+            model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
+            max_tokens: 800,
+            system,
+            tools: TOOLS,
+            messages: convo,
+          });
+          for await (const ev of stream) {
+            if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") send({ type: "text", text: ev.delta.text });
+          }
+          const res = await stream.finalMessage();
+          const uses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
+          if (res.stop_reason !== "tool_use" || !uses.length) break;
+
+          convo.push({ role: "assistant", content: res.content });
+          const results: Anthropic.ToolResultBlockParam[] = [];
+          for (const u of uses) {
+            send({ type: "status", text: TOOL_LABEL[u.name] ?? "Bezig…" });
+            const out = await runTool(u);
+            results.push({ type: "tool_result", tool_use_id: u.id, content: out });
+          }
+          convo.push({ role: "user", content: results });
+          if (changed) ctx = await buildContext();
+          send({ type: "text", text: "\n\n" });
+        }
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : "onbekende fout";
+        send({ type: "text", text: `Sorry, de AI is nu niet bereikbaar (${msg}).` });
       }
-      convo.push({ role: "assistant", content: res.content });
-      const results: Anthropic.ToolResultBlockParam[] = [];
-      for (const u of uses) {
-        let out = "";
+      send({ type: "done", changed });
+      controller.close();
+
+      async function runTool(u: Anthropic.ToolUseBlock): Promise<string> {
         if (u.name === "run_planner") {
           const r = await fillWeek(supabase, locationId, weekStart);
           changed = true;
-          out = r.error ? `Fout: ${r.error}` : `Ingevuld: ${r.added.length} diensten. Nog open: ${r.unfilled.reduce((s, x) => s + x.missing, 0)}. Notities: ${r.notes.join("; ") || "geen"}`;
-        } else if (u.name === "undo_ai") {
+          return r.error ? `Fout: ${r.error}` : `Ingevuld: ${r.added.length} diensten. Nog open: ${r.unfilled.reduce((t, x) => t + x.missing, 0)}. Notities: ${r.notes.join("; ") || "geen"}`;
+        }
+        if (u.name === "undo_ai") {
           const { error } = await supabase.from("assignments").delete().eq("location_id", locationId).eq("source", "ai").eq("published", false).gte("date", weekStart).lte("date", addDays(weekStart, 6));
           changed = true;
-          out = error ? `Fout: ${error.message}` : "AI-diensten weggehaald.";
-        } else if (u.name === "mark_unavailable") {
-          const input = u.input as { employee_name: string; date: string; vacation?: boolean; note?: string };
-          const emp = ctx.w.employees.find((e) => e.full_name.toLowerCase() === input.employee_name.toLowerCase()) ?? ctx.w.employees.find((e) => e.full_name.toLowerCase().startsWith(input.employee_name.toLowerCase()));
-          if (!emp || !isISODate(input.date)) out = "Medewerker of datum niet gevonden.";
-          else {
-            const { error } = await supabase.from("availability_dates").upsert({ employee_id: emp.id, date: input.date, status: input.vacation ? "vacation" : "unavailable", note: input.note ?? null }, { onConflict: "employee_id,date" });
-            changed = true;
-            out = error ? `Fout: ${error.message}` : `${emp.full_name} staat op ${input.date} op niet beschikbaar.`;
-          }
+          return error ? `Fout: ${error.message}` : "AI-diensten weggehaald.";
         }
-        results.push({ type: "tool_result", tool_use_id: u.id, content: out });
+        if (u.name === "mark_unavailable") {
+          const input = u.input as { employee_name: string; date: string; vacation?: boolean; note?: string };
+          const name = (input.employee_name || "").toLowerCase();
+          const emp = ctx.w.employees.find((e) => e.full_name.toLowerCase() === name) ?? ctx.w.employees.find((e) => e.full_name.toLowerCase().startsWith(name));
+          if (!emp || !isISODate(input.date)) return "Medewerker of datum niet gevonden.";
+          const { error } = await supabase.from("availability_dates").upsert({ employee_id: emp.id, date: input.date, status: input.vacation ? "vacation" : "unavailable", note: input.note ?? null }, { onConflict: "employee_id,date" });
+          changed = true;
+          return error ? `Fout: ${error.message}` : `${emp.full_name} staat op ${input.date} op niet beschikbaar.`;
+        }
+        return "Onbekende actie.";
       }
-      convo.push({ role: "user", content: results });
-      if (changed) ctx = await buildContext();
-    }
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : "onbekende fout";
-    return NextResponse.json({ reply: `Sorry, de AI is nu niet bereikbaar (${msg}).`, changed });
-  }
+    },
+  });
 
-  return NextResponse.json({ reply: reply || "Klaar.", changed });
+  return new Response(responseStream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+function streamOf(events: unknown[]) {
+  const text = events.map((e) => JSON.stringify(e)).join("\n") + "\n";
+  return new Response(text, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8" } });
 }

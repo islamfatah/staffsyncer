@@ -2,48 +2,115 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconSend, IconSparkle, IconX } from "./icons";
+import { LoadingDots } from "./LoadingDots";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = ["Vul de open diensten in", "Wie kan er vrijdag laat?", "Maak de AI-planning ongedaan"];
+const GREETING: Msg = { role: "assistant", content: "Hoi! Ik ben je planningsassistent. Ik ken je team, de bezetting en wie wanneer kan. Waarmee kan ik helpen?" };
 
 export function AiChat({ weekStart }: { weekStart: string }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { role: "assistant", content: "Hoi! Ik ben je planningsassistent. Ik ken je team, de bezetting en wie wanneer kan. Waarmee kan ik helpen?" },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
+  // the answer that is being written right now
+  const [live, setLive] = useState<{ text: string; status: string | null } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+
+  // streaming state lives in refs so the animation loop can read it without re-renders
+  const target = useRef("");
+  const shown = useRef("");
+  const finished = useRef(false);
+  const changed = useRef(false);
+  const status = useRef<string | null>(null);
+  const raf = useRef<number | null>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [msgs, busy, open]);
+  }, [msgs, live, open]);
+
+  useEffect(() => () => { if (raf.current) cancelAnimationFrame(raf.current); }, []);
+
+  function tick() {
+    const remaining = target.current.length - shown.current.length;
+    if (remaining > 0) {
+      // reveal faster when far behind, so it always feels smooth and never lags far behind
+      const step = Math.max(1, Math.ceil(remaining / 14));
+      shown.current = target.current.slice(0, shown.current.length + step);
+    }
+    setLive({ text: shown.current, status: status.current });
+    if (finished.current && shown.current.length >= target.current.length) {
+      const final = shown.current.trim() || "Klaar.";
+      setMsgs((m) => [...m, { role: "assistant", content: final }]);
+      setLive(null);
+      raf.current = null;
+      if (changed.current) router.refresh();
+      return;
+    }
+    raf.current = requestAnimationFrame(tick);
+  }
 
   async function send(text: string) {
     const t = text.trim();
-    if (!t || busy) return;
-    const next: Msg[] = [...msgs, { role: "user", content: t }];
-    setMsgs(next);
+    if (!t || live) return;
+    const history: Msg[] = [...msgs, { role: "user", content: t }];
+    setMsgs(history);
     setDraft("");
-    setBusy(true);
+    target.current = "";
+    shown.current = "";
+    finished.current = false;
+    changed.current = false;
+    status.current = null;
+    setLive({ text: "", status: null });
+    raf.current = requestAnimationFrame(tick);
+
     try {
       const res = await fetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // the first greeting is UI only; the API must start with a user message
-        body: JSON.stringify({ weekStart, messages: next.slice(1) }),
+        // the greeting is UI only: the API conversation must start with the user
+        body: JSON.stringify({ weekStart, messages: history.slice(1) }),
       });
-      const data = await res.json();
-      setMsgs((m) => [...m, { role: "assistant", content: data.reply ?? data.error ?? "Er ging iets mis." }]);
-      if (data.changed) router.refresh();
+      if (!res.ok || !res.body || res.headers.get("content-type")?.includes("application/json")) {
+        const data = await res.json().catch(() => ({}));
+        target.current = data.reply ?? data.error ?? "Er ging iets mis. Probeer het zo nog eens.";
+      } else {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          let nl: number;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim();
+            buf = buf.slice(nl + 1);
+            if (!line) continue;
+            try {
+              const ev = JSON.parse(line) as { type: string; text?: string; changed?: boolean };
+              if (ev.type === "text" && ev.text) {
+                target.current += ev.text;
+                status.current = null;
+              } else if (ev.type === "status") status.current = ev.text ?? null;
+              else if (ev.type === "done") changed.current = !!ev.changed;
+            } catch {
+              /* ignore partial line */
+            }
+          }
+        }
+        if (!target.current.trim()) target.current = "Het duurde te lang of de verbinding viel weg. Probeer het nog eens.";
+      }
     } catch {
-      setMsgs((m) => [...m, { role: "assistant", content: "Ik kon de server niet bereiken. Probeer het zo nog eens." }]);
+      target.current = "Ik kon de server niet bereiken. Probeer het zo nog eens.";
     } finally {
-      setBusy(false);
+      finished.current = true;
+      if (!raf.current) raf.current = requestAnimationFrame(tick);
     }
   }
+
+  const busy = live !== null;
 
   return (
     <>
@@ -57,27 +124,28 @@ export function AiChat({ weekStart }: { weekStart: string }) {
             </div>
             <button aria-label="Chat sluiten" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#1A2232]"><IconX /></button>
           </header>
-          <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-[#F7F8F9] p-4">
+          <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-[#F7F8F9] p-4" aria-live="polite">
             {msgs.map((m, i) =>
-              m.role === "assistant" ? (
-                <div key={i} className="flex max-w-[92%] items-end gap-2">
-                  <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-lg bg-ink text-brand"><IconSparkle size={13} /></span>
-                  <div className="whitespace-pre-line rounded-[14px] rounded-bl-[4px] border border-line bg-white px-3 py-2.5 text-sm leading-relaxed text-[#1A1F2B]">{m.content}</div>
-                </div>
-              ) : (
+              m.role === "assistant" ? <AiBubble key={i} text={m.content} /> : (
                 <div key={i} className="max-w-[82%] self-end whitespace-pre-line rounded-[14px] rounded-br-[4px] bg-brand px-3 py-2.5 text-sm font-medium leading-relaxed text-ink">{m.content}</div>
               ),
             )}
-            {busy && (
-              <div className="flex items-center gap-2">
-                <span className="flex h-[26px] w-[26px] items-center justify-center rounded-lg bg-ink text-brand"><IconSparkle size={13} /></span>
-                <div className="rounded-[14px] border border-line bg-white px-3.5 py-2.5 text-[13px] text-muted">AI is aan het nadenken…</div>
-              </div>
-            )}
+            {live &&
+              (live.text ? (
+                <AiBubble text={live.text} cursor />
+              ) : (
+                <div className="flex items-end gap-2">
+                  <AiAvatar />
+                  <div className="flex items-center gap-2.5 rounded-[14px] rounded-bl-[4px] border border-line bg-white px-3.5 py-3 text-ink">
+                    <LoadingDots label="De AI denkt na" />
+                    {live.status && <span className="text-[13px] text-muted">{live.status}</span>}
+                  </div>
+                </div>
+              ))}
           </div>
           <div className="flex gap-1.5 overflow-x-auto border-t border-line bg-white px-3 pt-2.5">
             {SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => send(s)} className="min-h-[34px] flex-none whitespace-nowrap rounded-full border border-[#CDEFE2] bg-brand-50 px-3 text-[13px] font-semibold text-ink">{s}</button>
+              <button key={s} disabled={busy} onClick={() => send(s)} className="min-h-[34px] flex-none whitespace-nowrap rounded-full border border-[#CDEFE2] bg-brand-50 px-3 text-[13px] font-semibold text-ink disabled:opacity-50">{s}</button>
             ))}
           </div>
           <form
@@ -89,7 +157,7 @@ export function AiChat({ weekStart }: { weekStart: string }) {
           >
             <label htmlFor="ai-input" className="sr-only">Bericht aan de AI</label>
             <input id="ai-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Vraag iets over je rooster…" className="input h-[46px] rounded-xl" />
-            <button aria-label="Versturen" disabled={busy} className="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-brand text-ink"><IconSend /></button>
+            <button aria-label="Versturen" disabled={busy} className="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-brand text-ink disabled:opacity-60"><IconSend /></button>
           </form>
           <div className="bg-white px-3 pb-2.5 text-center text-[11px] text-[#6B7280]">De AI doet voorstellen, jij beslist en publiceert.</div>
         </section>
@@ -112,5 +180,21 @@ export function AiChat({ weekStart }: { weekStart: string }) {
         )}
       </button>
     </>
+  );
+}
+
+function AiAvatar() {
+  return <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-lg bg-ink text-brand"><IconSparkle size={13} /></span>;
+}
+
+function AiBubble({ text, cursor = false }: { text: string; cursor?: boolean }) {
+  return (
+    <div className="flex max-w-[92%] items-end gap-2">
+      <AiAvatar />
+      <div className="whitespace-pre-line rounded-[14px] rounded-bl-[4px] border border-line bg-white px-3 py-2.5 text-sm leading-relaxed text-[#1A1F2B]">
+        {text}
+        {cursor && <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-brand-700" aria-hidden="true" />}
+      </div>
+    </div>
   );
 }

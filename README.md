@@ -61,7 +61,7 @@ Maak een API-sleutel aan op [console.anthropic.com](https://console.anthropic.co
 | `SUPABASE_SERVICE_ROLE_KEY` | service_role key (**geheim**) |
 | `NEXT_PUBLIC_SITE_URL` | `https://jouw-site.netlify.app` (zonder `/` aan het eind) |
 | `ANTHROPIC_API_KEY` | je Anthropic-sleutel |
-| `ANTHROPIC_MODEL` | `claude-sonnet-5-5` (mag je weglaten) |
+| `ANTHROPIC_MODEL` | mag je weglaten (standaard `claude-haiku-5-5`, snel en goedkoop) |
 
 4. Klik op **Deploy**.
 
