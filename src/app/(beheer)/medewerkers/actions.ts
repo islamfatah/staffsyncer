@@ -46,10 +46,13 @@ export async function saveEmployee(_prev: FormState, fd: FormData): Promise<Form
       .select("id")
       .single();
     if (error) return { error: error.message };
-    if (email && fd.get("invite") === "on") {
+    const { user } = await requireAdmin();
+    const isSelf = !!email && !!user.email && email === user.email.toLowerCase();
+    if (email && (fd.get("invite") === "on" || isSelf)) {
       const inv = await inviteById(data.id);
       revalidatePath("/medewerkers");
-      return inv.error ? { ok: true, message: `Opgeslagen, maar uitnodigen lukte niet: ${inv.error}` } : { ok: true, message: `${full_name} is toegevoegd en uitgenodigd voor de app.` };
+      if (inv.error) return { ok: true, message: `Opgeslagen, maar uitnodigen lukte niet: ${inv.error}` };
+      return { ok: true, message: inv.linkedSelf ? "Je staat erin en bent gekoppeld aan je eigen account. Je ziet je diensten in de app zodra het rooster gepubliceerd is." : `${full_name} is toegevoegd en uitgenodigd voor de app.` };
     }
   }
   revalidatePath("/medewerkers");
@@ -70,11 +73,18 @@ export async function inviteEmployee(id: string) {
   return r;
 }
 
-async function inviteById(id: string): Promise<{ error?: string }> {
-  const { supabase, location, profile } = await requireAdmin();
+async function inviteById(id: string): Promise<{ error?: string; linkedSelf?: boolean }> {
+  const { supabase, location, profile, user } = await requireAdmin();
   const { data: emp } = await supabase.from("employees").select("*").eq("id", id).eq("location_id", location.id).single();
   if (!emp) return { error: "Medewerker niet gevonden" };
   if (!emp.email) return { error: "Geen e-mailadres ingevuld" };
+
+  // The manager added him- or herself: link to the existing account instead of inviting.
+  if (user.email && emp.email.toLowerCase() === user.email.toLowerCase()) {
+    await supabase.from("employees").update({ profile_id: null }).eq("profile_id", user.id).neq("id", emp.id);
+    const { error } = await supabase.from("employees").update({ profile_id: user.id, invited_at: null }).eq("id", emp.id);
+    return error ? { error: error.message } : { linkedSelf: true };
+  }
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return { error: "SUPABASE_SERVICE_ROLE_KEY ontbreekt" };
 
   const admin = createAdminClient();
@@ -83,7 +93,11 @@ async function inviteById(id: string): Promise<{ error?: string }> {
     redirectTo: `${site}/app/wachtwoord`,
     data: { full_name: emp.full_name },
   });
-  if (error || !data.user) return { error: error?.message ?? "Uitnodigen mislukt" };
+  if (error || !data.user) {
+    const msg = error?.message ?? "";
+    if (/already been registered|already registered|exists/i.test(msg)) return { error: "Dit e-mailadres heeft al een StaffSyncer-account. Gebruik een ander e-mailadres, of laat de medewerker contact opnemen met support@staffsyncer.com." };
+    return { error: msg || "Uitnodigen mislukt" };
+  }
 
   const { error: pErr } = await admin
     .from("profiles")

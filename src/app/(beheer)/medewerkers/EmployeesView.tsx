@@ -84,10 +84,10 @@ export function EmployeesView({ employees }: { employees: Employee[] }) {
                     <td className="px-3 py-3 font-semibold">{e.max_hours == null ? "Op aanvraag" : `${e.min_hours} – ${e.max_hours} u`}</td>
                     <td className="px-3 py-3">
                       {e.profile_id ? (
-                        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2F7A4B]"><span className="h-2 w-2 rounded-full bg-[#2F7A4B]" />{e.invited_at ? "Uitgenodigd" : "Actief"}</span>
+                        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2F7A4B]"><span className="h-2 w-2 rounded-full bg-[#2F7A4B]" />{e.invited_at ? "Uitgenodigd" : "Gekoppeld"}</span>
                       ) : e.email ? (
-                        <button disabled={pending} onClick={() => start(async () => { const r = await inviteEmployee(e.id); setNote(r.error ? `Uitnodigen mislukt: ${r.error}` : `Uitnodiging verstuurd naar ${e.email}.`); })} className="text-[13px] font-semibold text-brand-700 underline">
-                          Uitnodigen
+                        <button disabled={pending} onClick={() => start(async () => { const r = await inviteEmployee(e.id); setNote(r.error ? `Uitnodigen mislukt: ${r.error}` : r.linkedSelf ? "Gekoppeld aan je eigen account. Log in de app in met je normale gegevens." : `Uitnodiging verstuurd naar ${e.email}.`); })} className="text-[13px] font-semibold text-brand-700 underline">
+                          Uitnodigen / koppelen
                         </button>
                       ) : (
                         <span className="text-[13px] text-muted">Geen e-mail</span>
