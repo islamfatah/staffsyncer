@@ -50,6 +50,8 @@ export interface PlannerInput {
   weekly: Record<string, WeeklyStatus>;
   /** key `${employeeId}:${date}` */
   dates: Record<string, DateStatus>;
+  /** key `${employeeId}:${weekday}`: which days the employee says they can work; missing = available */
+  days?: Record<string, WeeklyStatus>;
   existing: PlannerAssignment[];
   rules: PlannerRules;
 }
@@ -118,6 +120,8 @@ export function planWeek(input: PlannerInput): PlannerResult {
   const feasible = (e: PlannerEmployee, slot: Slot): { ok: boolean; maybe: boolean } => {
     const dateStatus = input.dates[`${e.id}:${slot.date}`];
     if (dateStatus === "unavailable" || dateStatus === "vacation") return { ok: false, maybe: false };
+    const dayPref = input.days?.[`${e.id}:${slot.day}`] ?? "yes";
+    if (dayPref === "no") return { ok: false, maybe: false };
     const weekly = input.weekly[`${e.id}:${slot.shiftId}:${slot.day}`] ?? "yes";
     if (weekly === "no") return { ok: false, maybe: false };
 
@@ -142,7 +146,7 @@ export function planWeek(input: PlannerInput): PlannerResult {
     for (let d = slot.day + 1; d < 7 && worked.has(d); d++) run++;
     if (run > rules.maxConsecutive) return { ok: false, maybe: false };
 
-    return { ok: true, maybe: weekly === "maybe" || dateStatus === "maybe" };
+    return { ok: true, maybe: weekly === "maybe" || dayPref === "maybe" || dateStatus === "maybe" };
   };
 
   const score = (e: PlannerEmployee, slot: Slot, maybe: boolean): number => {

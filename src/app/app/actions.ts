@@ -8,10 +8,12 @@ import { shortDate } from "@/lib/dates";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // The employeeId argument is ignored: employees can only change their own availability.
-export async function setWeeklySelf(_employeeId: string, shiftId: string, weekday: number, status: WeeklyStatus) {
+// Employees choose days only; which shifts they do is up to the manager.
+export async function setDaySelf(_employeeId: string, weekday: number, status: WeeklyStatus) {
   const { supabase, employee } = await requireEmployee();
   if (!employee) return { error: "Geen medewerker gekoppeld" };
-  const { error } = await supabase.from("availability_weekly").upsert({ employee_id: employee.id, shift_type_id: shiftId, weekday, status }, { onConflict: "employee_id,shift_type_id,weekday" });
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return { error: "Ongeldige dag" };
+  const { error } = await supabase.from("availability_days").upsert({ employee_id: employee.id, weekday, status }, { onConflict: "employee_id,weekday" });
   revalidatePath("/app/beschikbaarheid");
   return { error: error?.message };
 }

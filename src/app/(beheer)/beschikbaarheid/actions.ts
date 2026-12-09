@@ -21,3 +21,11 @@ export async function setDateAdmin(employeeId: string, date: string, status: Dat
   revalidatePath("/beschikbaarheid");
   return { error: error?.message };
 }
+
+export async function setDayAdmin(employeeId: string, weekday: number, status: WeeklyStatus) {
+  const { supabase } = await requireAdmin();
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return { error: "Ongeldige dag" };
+  const { error } = await supabase.from("availability_days").upsert({ employee_id: employeeId, weekday, status }, { onConflict: "employee_id,weekday" });
+  revalidatePath("/beschikbaarheid");
+  return { error: error?.message };
+}

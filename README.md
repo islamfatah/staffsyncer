@@ -93,6 +93,13 @@ Nodig:
 
 Op iPhone werkt het alleen als de app op het beginscherm staat (iOS 16.4+). Op Android werkt het in Chrome.
 
+## Database-updates
+
+Heb je `schema.sql` al eerder gedraaid? Draai dan de updates op volgorde in de SQL Editor. Ze zijn veilig om opnieuw te draaien.
+
+- `002_pushmeldingen.sql`
+- `003_beschikbaarheid_per_dag.sql`: medewerkers geven alleen dagen door, diensten kiest de beheerder
+
 ## Lokaal draaien
 
 ```bash

@@ -25,12 +25,15 @@ export default async function BeschikbaarheidPage({ searchParams }: { searchPara
 
   let weekly: Record<string, WeeklyStatus> = {};
   let dates: Record<string, DateStatus> = {};
+  let dayPrefs: Record<number, WeeklyStatus> = {};
   if (current) {
     const days = monthDates(year, month0);
-    const [wq, dq] = await Promise.all([
+    const [wq, dq, ayq] = await Promise.all([
       supabase.from("availability_weekly").select("*").eq("employee_id", current.id),
       supabase.from("availability_dates").select("*").eq("employee_id", current.id).gte("date", days[0]).lte("date", days[days.length - 1]),
+      supabase.from("availability_days").select("*").eq("employee_id", current.id),
     ]);
+    dayPrefs = Object.fromEntries((ayq.data ?? []).map((r) => [r.weekday, r.status]));
     weekly = Object.fromEntries((wq.data ?? []).map((r) => [`${r.shift_type_id}:${r.weekday}`, r.status]));
     dates = Object.fromEntries((dq.data ?? []).map((r) => [r.date, r.status]));
   }
@@ -53,7 +56,7 @@ export default async function BeschikbaarheidPage({ searchParams }: { searchPara
           </nav>
           <div className="min-w-0 flex-[999_1_640px]">
             <h2 className="mb-3 text-lg font-bold">{current.full_name}</h2>
-            <AvailabilityView employeeId={current.id} shifts={shifts} weekly={weekly} dates={dates} year={year} month0={month0} />
+            <AvailabilityView employeeId={current.id} shifts={shifts} weekly={weekly} days={dayPrefs} dates={dates} year={year} month0={month0} />
           </div>
         </div>
       )}

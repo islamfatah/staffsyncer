@@ -7,6 +7,7 @@ import type { ShiftType } from "@/lib/types";
 
 type SetWeekly = (employeeId: string, shiftId: string, weekday: number, status: WeeklyStatus) => Promise<{ error?: string }>;
 type SetDate = (employeeId: string, date: string, status: DateStatus | null) => Promise<{ error?: string }>;
+type SetDay = (employeeId: string, weekday: number, status: WeeklyStatus) => Promise<{ error?: string }>;
 
 const W: Record<WeeklyStatus, { text: string; cls: string; label: string }> = {
   yes: { text: "Ja", cls: "bg-ink text-white", label: "Beschikbaar" },
@@ -31,21 +32,29 @@ export function AvailabilityEditor({
   monthHref,
   setWeekly,
   setDate,
+  days: dayPrefs = {},
+  setDay,
+  mode = "both",
   compact = false,
 }: {
   employeeId: string;
   shifts: ShiftType[];
-  weekly: Record<string, WeeklyStatus>;
+  weekly?: Record<string, WeeklyStatus>;
   dates: Record<string, DateStatus>;
   year: number;
   month0: number;
   monthHref: (y: number, m0: number) => string;
-  setWeekly: SetWeekly;
+  setWeekly?: SetWeekly;
   setDate: SetDate;
+  days?: Record<number, WeeklyStatus>;
+  setDay?: SetDay;
+  /** "days": employee picks days only; "both": manager sees days + shift grid */
+  mode?: "days" | "both";
   compact?: boolean;
 }) {
   const [, start] = useTransition();
-  const [w, patchW] = useOptimistic(weekly, (s, p: { k: string; v: WeeklyStatus }) => ({ ...s, [p.k]: p.v }));
+  const [w, patchW] = useOptimistic(weekly ?? {}, (s, p: { k: string; v: WeeklyStatus }) => ({ ...s, [p.k]: p.v }));
+  const [dp, patchDp] = useOptimistic(dayPrefs, (s, p: { k: number; v: WeeklyStatus }) => ({ ...s, [p.k]: p.v }));
   const [d, patchD] = useOptimistic(dates, (s, p: { k: string; v: DateStatus | null }) => {
     const n = { ...s };
     if (p.v) n[p.k] = p.v;
@@ -60,10 +69,42 @@ export function AvailabilityEditor({
 
   return (
     <div className="flex flex-col gap-5">
+      {setDay && (
+        <section aria-label="Vaste dagen" className="card p-4">
+          <h2 className="text-lg font-bold">{mode === "days" ? "Op welke dagen kun je werken?" : "Dagen (doorgegeven door medewerker)"}</h2>
+          <div className="mb-3 text-[13px] text-muted">
+            {mode === "days" ? "Tik op een dag om te wisselen: ja → liever niet → nee. Welke dienst je krijgt, bepaalt je leidinggevende." : "Wat de medewerker zelf doorgeeft. Je kunt het ook hier aanpassen."}
+          </div>
+          <div className="grid grid-cols-7 gap-1.5">
+            {DAY_SHORT.map((x, i) => {
+              const st = dp[i] ?? "yes";
+              return (
+                <div key={x} className="flex flex-col gap-1">
+                  <div className="text-center font-condensed text-base font-bold">{x}</div>
+                  <button
+                    aria-label={`${x}: ${W[st].label}`}
+                    onClick={() =>
+                      start(async () => {
+                        patchDp({ k: i, v: NEXT_W[st] });
+                        await setDay(employeeId, i, NEXT_W[st]);
+                      })
+                    }
+                    className={`h-12 rounded-[10px] text-[11px] font-bold sm:text-xs ${W[st].cls}`}
+                  >
+                    {st === "maybe" ? (compact ? "?" : "Liever niet") : W[st].text}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {mode === "both" && setWeekly && (
       <section aria-label="Vaste week" className="card overflow-hidden">
         <div className="border-b border-line px-4 py-4">
-          <h2 className="text-lg font-bold">Vaste week</h2>
-          <div className="text-[13px] text-muted">Tik op een vak om te wisselen: ja → liever niet → nee</div>
+          <h2 className="text-lg font-bold">Diensten per dag (bepaal jij)</h2>
+          <div className="text-[13px] text-muted">Welke diensten deze medewerker mag doen. Tik om te wisselen: ja → liever niet → nee</div>
         </div>
         <div className="overflow-x-auto">
           <div className={`grid gap-1.5 p-4 ${compact ? "min-w-[340px]" : "min-w-[640px]"}`} style={{ gridTemplateColumns: `${compact ? 70 : 140}px repeat(7, minmax(0, 1fr))` }}>
@@ -96,6 +137,7 @@ export function AvailabilityEditor({
           </div>
         </div>
       </section>
+      )}
 
       <section aria-label="Maand" className="card p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

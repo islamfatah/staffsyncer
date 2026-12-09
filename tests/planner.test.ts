@@ -16,7 +16,7 @@ const requirements: Record<string, number> = {};
 for (let d = 0; d < 7; d++) { requirements[`v:${d}`] = 2; requirements[`l:${d}`] = 2; requirements[`n:${d}`] = 1; }
 const input: PlannerInput = {
   weekStart: "2026-12-14", shifts, employees, requirements, exceptions: { "2026-12-18:l": 1 },
-  weekly: { "Lisa:v:4": "no" }, dates: { "Sanne:2026-12-16": "vacation" },
+  weekly: { "Lisa:v:4": "no" }, days: { "Noah:2": "no" }, dates: { "Sanne:2026-12-16": "vacation" },
   existing: [{ date: "2026-12-14", shiftId: "v", employeeId: "Sanne" }],
   rules: { minRestHours: 11, maxConsecutive: 5, requireSenior: true, freelancersLast: true, allowFreelancers: true },
 };
@@ -35,4 +35,5 @@ for (const a of all.filter((x) => x.shiftId === "n")) {
   const nd = next.toISOString().slice(0, 10);
   assert(!all.some((b) => b.employeeId === a.employeeId && b.date === nd && (b.shiftId === "v" || b.shiftId === "l")), "rest after night " + a.employeeId);
 }
+assert(!all.some((a) => a.employeeId === "Noah" && a.date === "2026-12-16"), "day off respected");
 console.log("ALL OK; total slots", 7 * 5 + 1, "filled", all.length);

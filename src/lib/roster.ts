@@ -21,6 +21,7 @@ export interface WeekData {
   exceptions: StaffingException[];
   assignments: Assignment[];
   weekly: WeeklyAvailability[];
+  days: { employee_id: string; weekday: number; status: "yes" | "maybe" | "no" }[];
   dates: DateAvailability[];
   rules: PlanningRules | null;
 }
@@ -36,12 +37,13 @@ export async function loadWeek(supabase: SupabaseClient, locationId: string, wee
     supabase.from("planning_rules").select("*").eq("location_id", locationId).maybeSingle(),
   ]);
   const empIds = (employees.data ?? []).map((e) => e.id);
-  const [weekly, dates] = empIds.length
+  const [weekly, dates, days] = empIds.length
     ? await Promise.all([
         supabase.from("availability_weekly").select("*").in("employee_id", empIds),
         supabase.from("availability_dates").select("*").in("employee_id", empIds).gte("date", weekStart).lte("date", weekEnd),
+        supabase.from("availability_days").select("*").in("employee_id", empIds),
       ])
-    : [{ data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [] }, { data: [] }];
 
   return {
     weekStart,
@@ -51,6 +53,7 @@ export async function loadWeek(supabase: SupabaseClient, locationId: string, wee
     exceptions: (exceptions.data ?? []) as StaffingException[],
     assignments: (assignments.data ?? []) as Assignment[],
     weekly: (weekly.data ?? []) as WeeklyAvailability[],
+    days: (days.data ?? []) as WeekData["days"],
     dates: (dates.data ?? []) as DateAvailability[],
     rules: (rules.data ?? null) as PlanningRules | null,
   };
@@ -63,6 +66,8 @@ export function toPlannerInput(w: WeekData): PlannerInput {
   for (const x of w.exceptions) exceptions[`${x.date}:${x.shift_type_id}`] = x.delta;
   const weekly: PlannerInput["weekly"] = {};
   for (const a of w.weekly) weekly[`${a.employee_id}:${a.shift_type_id}:${a.weekday}`] = a.status;
+  const days: NonNullable<PlannerInput["days"]> = {};
+  for (const d of w.days) days[`${d.employee_id}:${d.weekday}`] = d.status;
   const dates: PlannerInput["dates"] = {};
   for (const d of w.dates) dates[`${d.employee_id}:${d.date}`] = d.status;
   const r = w.rules;
@@ -81,6 +86,7 @@ export function toPlannerInput(w: WeekData): PlannerInput {
     exceptions,
     weekly,
     dates,
+    days,
     existing: w.assignments.map((a) => ({ date: a.date, shiftId: a.shift_type_id, employeeId: a.employee_id })),
     rules: {
       minRestHours: r?.min_rest_hours ?? 11,
