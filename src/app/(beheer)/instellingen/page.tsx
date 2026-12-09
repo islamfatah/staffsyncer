@@ -7,15 +7,21 @@ import { saveRules } from "../bezetting/actions";
 import { saveCompany, saveLocation, saveProfile } from "./actions";
 import { PasswordButton } from "./PasswordButton";
 import { PushToggle } from "@/components/PushToggle";
+import { AdminManager } from "./AdminManager";
 
 export const metadata = { title: "Instellingen" };
 
 export default async function InstellingenPage() {
   const { supabase, user, profile, org, location } = await requireAdmin();
-  const [{ data: rulesData }, { data: admins }] = await Promise.all([
+  const [{ data: rulesData }, { data: people }, { data: linked }] = await Promise.all([
     supabase.from("planning_rules").select("*").eq("location_id", location.id).maybeSingle(),
-    supabase.from("profiles").select("*").eq("org_id", org.id).in("role", ["owner", "admin"]),
+    supabase.from("profiles").select("*").eq("org_id", org.id),
+    supabase.from("employees").select("profile_id, full_name").eq("location_id", location.id).not("profile_id", "is", null),
   ]);
+  const all = (people ?? []) as Profile[];
+  const admins = all.filter((p) => p.role !== "employee");
+  const linkedIds = new Set((linked ?? []).map((e) => e.profile_id));
+  const candidates = all.filter((p) => p.role === "employee" && linkedIds.has(p.id)).map((p) => ({ id: p.id, name: p.full_name || "Zonder naam" }));
   const rules = rulesData as PlanningRules | null;
   const trialLeft = daysUntil(org.trial_ends_at);
   const initials = (profile.full_name || user.email || "?").split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
@@ -64,13 +70,7 @@ export default async function InstellingenPage() {
           </div>
           <div className="mx-5 mb-4"><PushToggle /></div>
           <div className="px-5 pb-5">
-            <div className="label mb-2">Beheerders</div>
-            {(admins as Profile[] | null)?.map((a) => (
-              <div key={a.id} className="mb-2 flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-sm">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">{(a.full_name || "?").split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}</span>
-                <div className="flex-1"><strong>{a.full_name || "Zonder naam"}</strong><div className="text-muted">{a.role === "owner" ? "Eigenaar" : "Beheerder"}</div></div>
-              </div>
-            ))}
+            <AdminManager me={user.id} admins={admins.map((a) => ({ id: a.id, name: a.full_name || "Zonder naam", role: a.role }))} candidates={candidates} />
           </div>
         </section>
 

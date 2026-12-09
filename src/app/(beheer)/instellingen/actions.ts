@@ -1,6 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/session";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const t = (fd: FormData, k: string, max = 120) => {
   const v = String(fd.get(k) ?? "").trim().slice(0, max);
@@ -44,4 +45,56 @@ export async function sendPasswordReset() {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const { error } = await supabase.auth.resetPasswordForEmail(user.email!, { redirectTo: `${site}/auth/callback?next=/app/wachtwoord` });
   return { error: error?.message };
+}
+
+// ---------------------------------------------------------------------
+// Beheerders
+// ---------------------------------------------------------------------
+async function adminContext() {
+  const ctx = await requireAdmin();
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("SUPABASE_SERVICE_ROLE_KEY ontbreekt");
+  return { ...ctx, admin: createAdminClient() };
+}
+
+/** Make an existing user of this organization (an employee with an app account) a manager. */
+export async function makeAdmin(profileId: string) {
+  const { admin, org } = await adminContext();
+  const { data: target } = await admin.from("profiles").select("id, org_id, role").eq("id", profileId).maybeSingle();
+  if (!target || target.org_id !== org.id) return { error: "Gebruiker niet gevonden" };
+  if (target.role !== "employee") return {};
+  const { error } = await admin.from("profiles").update({ role: "admin" }).eq("id", profileId);
+  revalidatePath("/instellingen");
+  return { error: error?.message };
+}
+
+/** Turn a manager back into a normal employee. The owner can't be changed. */
+export async function removeAdmin(profileId: string) {
+  const { admin, org, user } = await adminContext();
+  if (profileId === user.id) return { error: "Je kunt jezelf niet als beheerder weghalen." };
+  const { data: target } = await admin.from("profiles").select("id, org_id, role").eq("id", profileId).maybeSingle();
+  if (!target || target.org_id !== org.id) return { error: "Gebruiker niet gevonden" };
+  if (target.role === "owner") return { error: "De eigenaar blijft altijd beheerder." };
+  const { error } = await admin.from("profiles").update({ role: "employee" }).eq("id", profileId);
+  revalidatePath("/instellingen");
+  return { error: error?.message };
+}
+
+/** Invite someone new as manager (no employee needed). */
+export type InviteState = { error?: string; message?: string };
+export async function inviteAdmin(_prev: InviteState, fd: FormData): Promise<InviteState> {
+  const { admin, org, location } = await adminContext();
+  const email = String(fd.get("email") || "").trim().toLowerCase();
+  const full_name = String(fd.get("full_name") || "").trim().slice(0, 80);
+  if (!email.includes("@") || !full_name) return { error: "Vul een naam en e-mailadres in." };
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: `${site}/app/wachtwoord`, data: { full_name } });
+  if (error || !data.user) {
+    if (/already been registered|already registered|exists/i.test(error?.message ?? "")) {
+      return { error: "Dit e-mailadres heeft al een account. Is het een medewerker van jou? Maak hem dan hieronder beheerder." };
+    }
+    return { error: error?.message ?? "Uitnodigen mislukt" };
+  }
+  const { error: pErr } = await admin.from("profiles").upsert({ id: data.user.id, org_id: org.id, location_id: location.id, role: "admin", full_name }, { onConflict: "id" });
+  revalidatePath("/instellingen");
+  return pErr ? { error: pErr.message } : { message: `${full_name} is uitgenodigd als beheerder.` };
 }
