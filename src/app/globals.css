@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand: #00d49a;
+  --color-brand-600: #00b383;
+  --color-brand-700: #007a56;
+  --color-brand-50: #e6fbf4;
+  --color-brand-25: #f1fbf7;
+  --color-ink: #0a0f1a;
+  --color-ink-700: #273142;
+  --color-ink-800: #161d2b;
+  --color-muted: #545c6b;
+  --color-line: #e4e7eb;
+  --color-paper: #f4f4f2;
+  --color-warn: #b45309;
+  --color-warn-50: #fff7ed;
+  --color-warn-700: #92400e;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", "Barlow", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+.input {
+  height: 2.75rem;
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #d5d9e0;
+  padding: 0 0.75rem;
+  font-size: 15px;
+  background: #fff;
+}
+.input:focus {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 0.625rem;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-primary {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: var(--color-brand-600);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-outline {
+  border: 1.5px solid var(--color-ink);
+  background: #fff;
+  color: var(--color-ink);
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+details summary {
+  cursor: pointer;
+  list-style: none;
+}
+details summary::-webkit-details-marker {
+  display: none;
 }

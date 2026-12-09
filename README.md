@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StaffSyncer
 
-## Getting Started
+AI-personeelsplanning voor tankstations en winkels. Gebouwd met Next.js 16, Supabase en Tailwind, en gehost op Netlify.
 
-First, run the development server:
+## Wat zit erin
+
+| Onderdeel | Pad | Wat het doet |
+|---|---|---|
+| Website | `/` | Landingspagina voor nieuwe klanten |
+| Inloggen / account | `/inloggen` | Beheerder logt in of maakt een account (30 dagen gratis) |
+| Rooster | `/rooster` | Weekrooster, open plekken vullen, **AI-planner**, publiceren, AI-chat rechtsonder |
+| Medewerkers | `/medewerkers` | Ervaring, contract (vast/flex/oproep/freelancer), uren, uitnodigen voor de app |
+| Diensten & bezetting | `/bezetting` | Diensten en tijden, personen per dienst per dag, regels, uitzonderingen |
+| Beschikbaarheid | `/beschikbaarheid` | Vaste week en maandkalender per medewerker |
+| Instellingen | `/instellingen` | Locatie, beheerder, bedrijfsgegevens, planningsregels, meldingen, proefperiode |
+| Medewerker-app | `/app` | Eigen rooster, beschikbaarheid doorgeven, profiel. Installeerbaar via de browser (PWA) |
+
+**De planner** (`src/lib/planner.ts`) vult open diensten in. Hij houdt rekening met:
+
+- beschikbaarheid
+- vakantie
+- contracturen
+- 11 uur rust
+- maximaal aantal dagen achter elkaar
+- één dienst per dag
+- minimaal één senior per dienst
+- freelancers als laatste
+
+Hij kost niks per keer. De **AI-chat** (`/api/ai/chat`) praat via de Claude API en kan de planner zelf aanroepen.
+
+---
+
+## Live zetten in 5 stappen
+
+### 1. Supabase
+
+1. Maak een nieuw project op [supabase.com](https://supabase.com). Kies als regio Frankfurt of Amsterdam.
+2. Ga naar **SQL Editor → New query**, plak de hele inhoud van `supabase/schema.sql` en klik op **Run**.
+3. Ga naar **Authentication → URL Configuration** en vul in:
+   - **Site URL**: je live adres, bijvoorbeeld `https://staffsyncer.netlify.app`
+   - **Redirect URLs**: `https://staffsyncer.netlify.app/**` en `http://localhost:3000/**`
+4. Pas onder **Authentication → Emails** de templates aan. Vervang de link in elke template door:
+   - **Confirm signup**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/welkom`
+   - **Invite user**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/app/wachtwoord`
+   - **Reset password**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/app/wachtwoord`
+
+   Gebruik in de HTML bijvoorbeeld `<a href="...">Klik hier</a>`, met de link hierboven op de plek van de puntjes.
+5. Zet onder **Project Settings → API** deze drie dingen klaar: **Project URL**, **anon public key** en **service_role key**.
+
+> Tip: de ingebouwde mail van Supabase verstuurt maar een paar mails per uur. Voor echte klanten koppel je onder **Authentication → SMTP** een eigen mailprovider, bijvoorbeeld Resend of Brevo. Gebruik daarvoor een afzender als `noreply@staffsyncer.com`.
+
+### 2. Anthropic (AI-chat)
+
+Maak een API-sleutel aan op [console.anthropic.com](https://console.anthropic.com) en zet er wat tegoed op. Zonder sleutel werkt alles behalve de chat. De knop "Laat AI het rooster invullen" gebruikt de eigen planner en heeft geen sleutel nodig.
+
+### 3. Netlify
+
+1. Ga naar **Add new site → Import from Git → GitHub** en kies `staffsyncer`.
+2. De build-instellingen komen uit `netlify.toml`, daar hoef je niks te veranderen.
+3. Zet onder **Site configuration → Environment variables** deze variabelen:
+
+| Naam | Waarde |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project URL van Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role key (**geheim**) |
+| `NEXT_PUBLIC_SITE_URL` | `https://jouw-site.netlify.app` (zonder `/` aan het eind) |
+| `ANTHROPIC_API_KEY` | je Anthropic-sleutel |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5-5` (mag je weglaten) |
+
+4. Klik op **Deploy**.
+
+### 4. Eigen domein (optioneel)
+
+Voeg in Netlify onder **Domain management** het domein `staffsyncer.com` toe. Pas daarna in Supabase de Site URL en de Redirect URLs aan, en ook `NEXT_PUBLIC_SITE_URL` in Netlify.
+
+### 5. Testen
+
+1. Ga naar je site en klik op **Gratis proberen**. Maak een account aan en bevestig het via de mail.
+2. Voeg medewerkers toe, met e-mail. Zij krijgen een uitnodiging, kiezen een wachtwoord en komen in de app.
+3. Ga naar **Rooster → Laat AI het rooster invullen → Publiceren naar app**.
+
+---
+
+## Lokaal draaien
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # en vul de waarden in
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+De planner testen:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsx tests/planner.test.ts
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Mappen
 
-## Learn More
+```
+supabase/schema.sql        database, beveiliging (RLS) en signup-functie
+src/lib/planner.ts         het planalgoritme
+src/lib/roster.ts          rooster laden uit de database + planner opslaan
+src/app/(beheer)/…         beheerpagina's
+src/app/app/…              medewerker-app
+src/app/api/ai/chat        AI-chat (Claude)
+public/manifest.webmanifest, public/sw.js   installeerbare app
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Nog niet ingebouwd
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Betalen met Stripe na de proefperiode
+- Push- en e-mailmeldingen: de schakelaars staan al in Instellingen en worden opgeslagen, maar er gaat nog niks de deur uit
+- Diensten ruilen tussen medewerkers
+- Meerdere vestigingen per account: de database is er al op voorbereid

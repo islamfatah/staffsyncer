@@ -1,69 +1,231 @@
-import Image from "next/image";
+import Link from "next/link";
+
+export const metadata = {
+  title: "StaffSyncer – Je rooster staat. In één klik.",
+  description: "AI-personeelsplanning voor tankstations en winkels. Jouw team, contracten en beschikbaarheid in één rooster, met een app voor je medewerkers.",
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+<div style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0A0F1A", background: "#FFFFFF" }}>
+
+<header style={{ position: "sticky", top: "0", zIndex: "5", background: "#FFFFFF", borderBottom: "1px solid #EEF0F2" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "14px 24px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+<Link href="/" aria-label="StaffSyncer home" style={{ display: "flex", alignItems: "center", gap: "10px" }}><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g strokeLinejoin="round" strokeWidth="3"><polygon points="20,2 31,2 12,20 1,20" fill="#00D49A" stroke="#00D49A" /><polygon points="28,12 39,12 20,30 9,30" fill="#00C28C" stroke="#00C28C" /></g></svg><span style={{ fontWeight: "800", fontSize: "23px", letterSpacing: "-.5px" }}>Staff<span style={{ color: "#00B383" }}>Syncer</span></span></Link>
+<nav aria-label="Website" style={{ display: "flex", flexWrap: "wrap", gap: "26px", fontSize: "15px", fontWeight: "600" }}><Link href="#functies">Functies</Link><Link href="#zo-werkt-het">Zo werkt het</Link><Link href="#app">App</Link><Link href="#prijzen">Prijzen</Link><Link href="#faq">Vragen</Link></nav>
+<div style={{ display: "flex", gap: "10px", alignItems: "center" }}><Link href="/inloggen" style={{ fontWeight: "700", fontSize: "15px", padding: "12px 14px" }}>Inloggen</Link><Link href="/inloggen?tab=aanmelden" style={{ background: "#0A0F1A", color: "#FFFFFF", fontWeight: "700", fontSize: "15px", padding: "12px 18px", borderRadius: "10px" }}>Gratis proberen</Link></div>
+</div>
+</header>
+
+<section style={{ background: "linear-gradient(180deg, #F1FBF7 0%, #FFFFFF 100%)", overflow: "hidden" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 24px 80px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "48px", alignItems: "center" }}>
+<div style={{ flex: "1 1 440px", minWidth: "0" }}>
+<div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "6px 12px 6px 6px", borderRadius: "999px", background: "#FFFFFF", border: "1px solid #CDEFE2", fontSize: "13px", fontWeight: "600", color: "#007A56" }}><span style={{ background: "#00D49A", color: "#0A0F1A", borderRadius: "999px", padding: "3px 9px", fontWeight: "700" }}>Nieuw</span>Personeelsplanning voor tankstations &amp; winkels</div>
+<h1 style={{ margin: "22px 0 0", fontSize: "60px", lineHeight: "1.04", letterSpacing: "-2px", fontWeight: "800" }}>Je rooster staat.<br /><span style={{ color: "#00B383" }}>In één klik.</span></h1>
+<p style={{ margin: "22px 0 0", fontSize: "19px", lineHeight: "1.6", color: "#444C5A", maxWidth: "520px" }}>StaffSyncer kent je team, hun contracten en wanneer ze kunnen. Jij zegt hoeveel mensen je per dienst nodig hebt, de AI maakt het rooster. Je team ziet het meteen in de app.</p>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "30px" }}><Link href="/inloggen?tab=aanmelden" style={{ background: "#00D49A", color: "#0A0F1A", fontWeight: "800", fontSize: "17px", padding: "16px 24px", borderRadius: "12px" }}>Start 30 dagen gratis</Link><Link href="#zo-werkt-het" style={{ background: "#FFFFFF", border: "1.5px solid #0A0F1A", fontWeight: "700", fontSize: "17px", padding: "14px 22px", borderRadius: "12px" }}>Bekijk hoe het werkt</Link></div>
+<ul style={{ margin: "26px 0 0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "10px 22px", fontSize: "14px", fontWeight: "600", color: "#444C5A" }}>
+<li style={{ display: "flex", alignItems: "center", gap: "6px" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>Geen creditcard nodig</li>
+<li style={{ display: "flex", alignItems: "center", gap: "6px" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>Vast, flex én freelancers</li>
+<li style={{ display: "flex", alignItems: "center", gap: "6px" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>App zonder app store</li>
+</ul>
+</div>
+
+<div style={{ flex: "1 1 520px", minWidth: "0", position: "relative", height: "520px" }}>
+<svg viewBox="0 0 560 520" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }}><circle cx="330" cy="250" r="230" fill="#DDF7EE" /><g opacity=".5" strokeLinejoin="round" strokeWidth="16"><polygon points="300,60 400,60 230,220 130,220" fill="#BDF2DF" stroke="#BDF2DF" /><polygon points="380,150 480,150 310,310 210,310" fill="#BDF2DF" stroke="#BDF2DF" /></g></svg>
+<div style={{ position: "absolute", left: "0", top: "40px", width: "82%", background: "#FFFFFF", borderRadius: "16px", boxShadow: "0 24px 60px rgba(10,15,26,.14)", overflow: "hidden", border: "1px solid #E4E7EB" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "6px", padding: "10px 14px", background: "#0A0F1A" }}><span style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#3A4352" }}></span><span style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#3A4352" }}></span><span style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#3A4352" }}></span><span style={{ marginLeft: "10px", fontSize: "12px", color: "#A3ABB8" }}>Weekrooster · week 51</span></div>
+<div style={{ padding: "14px", display: "grid", gridTemplateColumns: "62px repeat(5, minmax(0, 1fr))", gap: "6px", fontSize: "11px" }}>
+<span></span><span style={{ fontWeight: "700", color: "#545C6B", textAlign: "center" }}>Ma</span><span style={{ fontWeight: "700", color: "#545C6B", textAlign: "center" }}>Di</span><span style={{ fontWeight: "700", color: "#545C6B", textAlign: "center" }}>Wo</span><span style={{ fontWeight: "700", color: "#545C6B", textAlign: "center" }}>Do</span><span style={{ fontWeight: "700", color: "#545C6B", textAlign: "center" }}>Vr</span>
+<span style={{ fontWeight: "700", display: "flex", alignItems: "center" }}>Vroeg</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Sanne</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Noah</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Priya</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#00D49A", color: "#0A0F1A", border: "none" }}>Noah</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Sanne</span><span style={{ fontWeight: "700", display: "flex", alignItems: "center" }}>Laat</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Daan</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#0A0F1A", color: "#FFFFFF", border: "none" }}>Mehmet</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#00D49A", color: "#0A0F1A", border: "none" }}>Lisa</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Daan</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#00D49A", color: "#0A0F1A", border: "none" }}>Kevin</span><span style={{ fontWeight: "700", display: "flex", alignItems: "center" }}>Nacht</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#0A0F1A", color: "#FFFFFF", border: "none" }}>Kevin</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Tom</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#00D49A", color: "#0A0F1A", border: "none" }}>Kevin</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#F0F2F5", color: "#0A0F1A", border: "1px solid #E4E7EB" }}>Tom</span><span style={{ height: "30px", borderRadius: "7px", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontWeight: "700", background: "#00D49A", color: "#0A0F1A", border: "none" }}>Tom</span>
+</div>
+</div>
+<div style={{ position: "absolute", right: "0", top: "190px", width: "200px", height: "330px", background: "#0A0F1A", borderRadius: "30px", padding: "8px", boxSizing: "border-box", boxShadow: "0 24px 60px rgba(10,15,26,.25)" }}>
+<div style={{ background: "#F5F7F6", borderRadius: "23px", height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+<div style={{ background: "#00D49A", padding: "18px 14px 34px" }}><div style={{ fontSize: "10px", fontWeight: "600" }}>Week 51</div><div style={{ fontSize: "18px", fontWeight: "800" }}>Hoi Lisa</div></div>
+<div style={{ margin: "-22px 10px 0", background: "#0A0F1A", color: "#FFFFFF", borderRadius: "12px", padding: "10px" }}><div style={{ fontSize: "9px", fontWeight: "700", color: "#5EE8BF", letterSpacing: "1px" }}>VOLGENDE DIENST</div><div style={{ fontSize: "13px", fontWeight: "700", marginTop: "2px" }}>Ma · 06:00 – 14:00</div></div>
+<div style={{ padding: "10px", display: "flex", flexDirection: "column", gap: "6px" }}>
+<div style={{ background: "#FFFFFF", borderRadius: "9px", padding: "8px", fontSize: "11px", fontWeight: "600", borderLeft: "4px solid #A8F2DA" }}>Di · Laat 14–22</div>
+<div style={{ background: "#FFFFFF", borderRadius: "9px", padding: "8px", fontSize: "11px", fontWeight: "600", borderLeft: "4px solid #A8F2DA" }}>Wo · Vroeg 06–14</div>
+<div style={{ background: "#FFFFFF", borderRadius: "9px", padding: "8px", fontSize: "11px", fontWeight: "600", borderLeft: "4px solid #00D49A" }}>Vr · Tussen 10–18</div>
+</div>
+</div>
+</div>
+<div style={{ position: "absolute", left: "24px", top: "0", background: "#FFFFFF", borderRadius: "12px", padding: "10px 14px", boxShadow: "0 12px 30px rgba(10,15,26,.12)", display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", fontWeight: "700" }}><span style={{ width: "30px", height: "30px", borderRadius: "8px", background: "#00D49A", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="#0A0F1A" aria-hidden="true"><path d="M12 2l2.4 7.1L22 12l-7.6 2.9L12 22l-2.4-7.1L2 12l7.6-2.9z" /></svg></span>AI vulde 10 open diensten</div>
+<div style={{ position: "absolute", left: "40px", bottom: "30px", background: "#0A0F1A", color: "#FFFFFF", borderRadius: "12px", padding: "12px 16px", boxShadow: "0 12px 30px rgba(10,15,26,.2)", fontSize: "13px" }}><div style={{ fontWeight: "700" }}>0 conflicten</div><div style={{ color: "#A3ABB8" }}>Contracturen &amp; 11 uur rust gecheckt</div></div>
+</div>
+</div>
+</section>
+
+<section style={{ borderTop: "1px solid #EEF0F2", borderBottom: "1px solid #EEF0F2" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "26px 24px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "18px 44px", fontSize: "15px", fontWeight: "700", color: "#444C5A" }}>
+<span style={{ color: "#8A93A2", fontWeight: "600" }}>Gemaakt voor</span>
+<span style={{ display: "flex", alignItems: "center", gap: "8px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2" aria-hidden="true"><rect x="4" y="4" width="10" height="17" rx="1.5" /><path d="M7 8h4M14 9h2l2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3" /></svg>Tankstations</span>
+<span style={{ display: "flex", alignItems: "center", gap: "8px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>Supermarkten</span>
+<span style={{ display: "flex", alignItems: "center", gap: "8px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2" aria-hidden="true"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4" /></svg>Horeca</span>
+<span style={{ display: "flex", alignItems: "center", gap: "8px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2" aria-hidden="true"><path d="M4 16l2-6h12l2 6v3H4zM7 10l1.5-4h7L17 10" /><circle cx="8" cy="16" r="1" /><circle cx="16" cy="16" r="1" /></svg>Wasstraten</span>
+<span style={{ display: "flex", alignItems: "center", gap: "8px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2" aria-hidden="true"><path d="M4 10l2-5h12l2 5M4 10v10h16V10M4 10h16M10 20v-5h4v5" /></svg>Winkels</span>
+</div>
+</section>
+
+<section id="functies" style={{ maxWidth: "1200px", margin: "0 auto", padding: "96px 24px", boxSizing: "border-box" }}>
+<div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }}>
+<div style={{ fontSize: "14px", fontWeight: "700", color: "#007A56", letterSpacing: "1px", textTransform: "uppercase" }}>Functies</div>
+<h2 style={{ margin: "10px 0 0", fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>Dit krijg je met StaffSyncer.</h2>
+<p style={{ margin: "16px auto 0", fontSize: "18px", lineHeight: "1.6", color: "#545C6B" }}>Alles wat je nodig hebt om je team in te plannen, zonder Excel, WhatsApp-groepen en losse briefjes.</p>
+</div>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px", marginTop: "52px" }}>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Rooster dat automatisch wordt gevuld"><rect x="10" y="10" width="210" height="110" rx="12" fill="#FFFFFF" stroke="#D3EFE4" /><g fill="#E8ECF0"><rect x="24" y="26" width="38" height="18" rx="5" /><rect x="70" y="26" width="38" height="18" rx="5" /><rect x="24" y="52" width="38" height="18" rx="5" /><rect x="162" y="52" width="38" height="18" rx="5" /><rect x="70" y="78" width="38" height="18" rx="5" /></g><g fill="#00D49A"><rect x="116" y="26" width="38" height="18" rx="5" /><rect x="70" y="52" width="38" height="18" rx="5" /><rect x="116" y="78" width="38" height="18" rx="5" /><rect x="162" y="78" width="38" height="18" rx="5" /></g><rect x="162" y="26" width="38" height="18" rx="5" fill="#0A0F1A" /><rect x="24" y="78" width="38" height="18" rx="5" fill="#0A0F1A" /><rect x="116" y="52" width="38" height="18" rx="5" fill="none" stroke="#00A878" strokeWidth="1.5" strokeDasharray="3 3" /><path d="M196 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#00D49A" /><path d="M135 56l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#00A878" /></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>AI maakt het rooster</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Eén klik en alle open diensten zijn gevuld. Jij kijkt het na, past aan waar nodig en publiceert.</p></div>
+</article>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Medewerkerskaart met ervaring en contract"><rect x="30" y="14" width="170" height="102" rx="14" fill="#FFFFFF" stroke="#D3EFE4" /><circle cx="66" cy="50" r="18" fill="#0A0F1A" /><circle cx="66" cy="45" r="7" fill="#00D49A" /><path d="M53 62c2-7 7-9 13-9s11 2 13 9" fill="#00D49A" /><rect x="94" y="36" width="80" height="9" rx="4.5" fill="#0A0F1A" /><rect x="94" y="52" width="50" height="7" rx="3.5" fill="#C9D1DA" /><g><rect x="48" y="84" width="16" height="6" rx="3" fill="#00D49A" /><rect x="68" y="84" width="16" height="6" rx="3" fill="#00D49A" /><rect x="88" y="84" width="16" height="6" rx="3" fill="#00D49A" /><rect x="108" y="84" width="16" height="6" rx="3" fill="#E4E7EB" /></g><rect x="136" y="78" width="50" height="18" rx="9" fill="#FFFFFF" stroke="#0A0F1A" strokeWidth="1.5" strokeDasharray="4 3" /><text x="161" y="91" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="10" fontWeight="700" fill="#0A0F1A">ZZP</text></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>Ervaring &amp; contracten</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Leg per medewerker het niveau en het contract vast: vast, flex, oproep of freelancer. De AI houdt rekening met contracturen.</p></div>
+</article>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Staafdiagram met benodigde bezetting per dag"><rect x="10" y="10" width="210" height="110" rx="12" fill="#FFFFFF" stroke="#D3EFE4" /><path d="M28 100H202" stroke="#E4E7EB" strokeWidth="2" /><g><rect x="34" y="62" width="18" height="38" rx="4" fill="#0A0F1A" /><rect x="58" y="62" width="18" height="38" rx="4" fill="#0A0F1A" /><rect x="82" y="56" width="18" height="44" rx="4" fill="#0A0F1A" /><rect x="106" y="62" width="18" height="38" rx="4" fill="#0A0F1A" /><rect x="130" y="34" width="18" height="66" rx="4" fill="#00D49A" /><rect x="154" y="30" width="18" height="70" rx="4" fill="#00D49A" /><rect x="178" y="50" width="18" height="50" rx="4" fill="#0A0F1A" /></g><g fontFamily="Plus Jakarta Sans, sans-serif" fontSize="10" fontWeight="700" fill="#545C6B" textAnchor="middle"><text x="43" y="114">ma</text><text x="67" y="114">di</text><text x="91" y="114">wo</text><text x="115" y="114">do</text><text x="139" y="114">vr</text><text x="163" y="114">za</text><text x="187" y="114">zo</text></g><g transform="translate(150 14)"><rect width="46" height="14" rx="7" fill="#E6FBF4" /><text x="23" y="10" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9" fontWeight="700" fill="#007A56">+1 laat</text></g></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>Bezetting per dienst</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Stel per dag in hoeveel mensen je nodig hebt bij vroeg, tussen, laat en nacht. Drukke vrijdag? Zet er eentje bij.</p></div>
+</article>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Kalender met beschikbare en vrije dagen"><rect x="40" y="10" width="150" height="112" rx="14" fill="#FFFFFF" stroke="#D3EFE4" /><rect x="40" y="10" width="150" height="26" rx="14" fill="#0A0F1A" /><rect x="40" y="24" width="150" height="12" fill="#0A0F1A" /><rect x="70" y="4" width="6" height="14" rx="3" fill="#00D49A" /><rect x="154" y="4" width="6" height="14" rx="3" fill="#00D49A" /><g fill="#E6FBF4"><rect x="52" y="46" width="22" height="18" rx="5" /><rect x="80" y="46" width="22" height="18" rx="5" /><rect x="136" y="46" width="22" height="18" rx="5" /><rect x="52" y="70" width="22" height="18" rx="5" /><rect x="108" y="70" width="22" height="18" rx="5" /><rect x="136" y="70" width="22" height="18" rx="5" /><rect x="80" y="94" width="22" height="18" rx="5" /><rect x="108" y="94" width="22" height="18" rx="5" /></g><g fill="#00D49A"><rect x="108" y="46" width="22" height="18" rx="5" /><rect x="80" y="70" width="22" height="18" rx="5" /><rect x="52" y="94" width="22" height="18" rx="5" /></g><rect x="164" y="46" width="16" height="66" rx="5" fill="#FFF7ED" stroke="#B45309" strokeWidth="1.2" /><path d="M168 74l8 8M176 74l-8 8" stroke="#B45309" strokeWidth="2" strokeLinecap="round" /><rect x="136" y="94" width="22" height="18" rx="5" fill="#E6FBF4" /></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>Beschikbaarheid</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Een vaste week plus uitzonderingen per maand. Medewerkers geven het zelf door, jij hoeft niks meer na te bellen.</p></div>
+</article>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Telefoon met rooster en melding"><rect x="82" y="6" width="66" height="122" rx="14" fill="#0A0F1A" /><rect x="87" y="12" width="56" height="110" rx="10" fill="#F5F7F6" /><rect x="87" y="12" width="56" height="30" rx="10" fill="#00D49A" /><rect x="87" y="30" width="56" height="12" fill="#00D49A" /><rect x="93" y="20" width="26" height="6" rx="3" fill="#0A0F1A" /><g fill="#FFFFFF" stroke="#E4E7EB"><rect x="92" y="50" width="46" height="16" rx="4" /><rect x="92" y="72" width="46" height="16" rx="4" /><rect x="92" y="94" width="46" height="16" rx="4" /></g><g fill="#00D49A"><rect x="92" y="50" width="4" height="16" rx="2" /><rect x="92" y="72" width="4" height="16" rx="2" /><rect x="92" y="94" width="4" height="16" rx="2" /></g><g transform="translate(140 30)"><rect width="78" height="30" rx="10" fill="#FFFFFF" stroke="#D3EFE4" /><circle cx="15" cy="15" r="7" fill="#00D49A" /><rect x="28" y="9" width="40" height="5" rx="2.5" fill="#0A0F1A" /><rect x="28" y="18" width="28" height="4" rx="2" fill="#C9D1DA" /></g><g transform="translate(14 74)"><rect width="62" height="26" rx="9" fill="#0A0F1A" /><path d="M14 13l4 4 8-8" stroke="#00D49A" strokeWidth="2.5" fill="none" /><rect x="32" y="11" width="22" height="4" rx="2" fill="#FFFFFF" /></g></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>App voor je team</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Inloggen met e-mail en wachtwoord en het rooster staat erin. Installeren via de browser, zonder app store.</p></div>
+</article>
+
+<article style={{ border: "1px solid #E4E7EB", borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
+<div style={{ background: "#F1FBF7", height: "170px", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Schild met klok voor regels en rusttijden"><path d="M115 10l50 18v32c0 32-22 52-50 62-28-10-50-30-50-62V28z" fill="#0A0F1A" /><circle cx="115" cy="62" r="26" fill="#FFFFFF" /><path d="M115 46v16l11 7" stroke="#0A0F1A" strokeWidth="4" strokeLinecap="round" fill="none" /><circle cx="115" cy="62" r="26" fill="none" stroke="#00D49A" strokeWidth="5" strokeDasharray="120 60" transform="rotate(-90 115 62)" /><g transform="translate(160 84)"><circle r="16" fill="#00D49A" /><path d="M-7 0l5 5 9-10" stroke="#0A0F1A" strokeWidth="3" fill="none" /></g><g transform="translate(32 34)"><rect width="44" height="20" rx="10" fill="#E6FBF4" /><text x="22" y="14" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="10" fontWeight="700" fill="#007A56">11u rust</text></g></svg></div>
+<div style={{ padding: "24px" }}><h3 style={{ margin: "0", fontSize: "21px", fontWeight: "800" }}>Regels die kloppen</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Minimaal één senior per dienst, 11 uur rust, freelancers alleen als laatste optie. Jij bepaalt de regels, de AI houdt zich eraan.</p></div>
+</article>
+</div>
+</section>
+
+<section id="zo-werkt-het" style={{ background: "#F5F7F6" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "96px 24px", boxSizing: "border-box" }}>
+<div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }}>
+<div style={{ fontSize: "14px", fontWeight: "700", color: "#007A56", letterSpacing: "1px", textTransform: "uppercase" }}>Zo werkt het</div>
+<h2 style={{ margin: "10px 0 0", fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>In drie stappen een volledig rooster.</h2>
+</div>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px", marginTop: "52px" }}>
+<div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "28px", border: "1px solid #E4E7EB" }}><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ width: "52px", height: "52px", borderRadius: "14px", background: "#0A0F1A", color: "#00D49A", fontSize: "24px", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>1</span><svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true"><circle cx="20" cy="18" r="9" fill="#00D49A" /><path d="M6 44c2-10 7-14 14-14s12 4 14 14z" fill="#00D49A" /><circle cx="42" cy="16" r="8" fill="#0A0F1A" /><path d="M30 44c2-9 6-13 12-13s10 4 12 13z" fill="#0A0F1A" /></svg></div><h3 style={{ margin: "20px 0 0", fontSize: "21px", fontWeight: "800" }}>Zet je team erin</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Naam, e-mail, ervaring en contract. Iedereen krijgt meteen een uitnodiging voor de app.</p></div>
+<div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "28px", border: "1px solid #E4E7EB" }}><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ width: "52px", height: "52px", borderRadius: "14px", background: "#0A0F1A", color: "#00D49A", fontSize: "24px", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>2</span><svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="6" width="56" height="10" rx="5" fill="#A8F2DA" /><rect x="14" y="20" width="40" height="10" rx="5" fill="#00D49A" /><rect x="24" y="34" width="36" height="10" rx="5" fill="#0A0F1A" /></svg></div><h3 style={{ margin: "20px 0 0", fontSize: "21px", fontWeight: "800" }}>Kies je diensten</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Welke diensten je hebt, hoe laat ze beginnen en hoeveel mensen je per dag nodig hebt.</p></div>
+<div style={{ background: "#0A0F1A", color: "#FFFFFF", borderRadius: "20px", padding: "28px" }}><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ width: "52px", height: "52px", borderRadius: "14px", background: "#00D49A", color: "#0A0F1A", fontSize: "24px", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>3</span><svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true"><path d="M32 4l4.5 13.5L50 22l-13.5 4.5L32 40l-4.5-13.5L14 22l13.5-4.5z" fill="#00D49A" /><path d="M54 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#5EE8BF" /><path d="M10 4l1.5 4 4 1.5-4 1.5L10 15l-1.5-4-4-1.5 4-1.5z" fill="#FFFFFF" /></svg></div><h3 style={{ margin: "20px 0 0", fontSize: "21px", fontWeight: "800" }}>AI plant, jij publiceert</h3><p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#C5CBD5" }}>De AI vult het rooster in. Akkoord? Eén klik en je hele team ziet het in de app.</p></div>
+</div>
+
+<div style={{ marginTop: "40px", background: "#FFFFFF", borderRadius: "24px", border: "1px solid #E4E7EB", padding: "32px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center" }}>
+<div style={{ flex: "1 1 260px", minWidth: "0" }}><h3 style={{ margin: "0", fontSize: "28px", lineHeight: "1.15", letterSpacing: "-.6px", fontWeight: "800" }}>Van leeg rooster naar volledig ingepland.</h3><p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "1.6", color: "#545C6B" }}>Links wat je hebt, rechts wat de AI ervan maakt: elke dienst bezet, binnen de regels.</p></div>
+<div style={{ flex: "3 1 560px", minWidth: "0", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center" }}>
+<div style={{ flex: "1 1 240px", minWidth: "0", border: "1px solid #E4E7EB", borderRadius: "16px", padding: "14px" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#92400E", marginBottom: "10px" }}>Voor · 5 open plekken</div><div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: "5px" }}><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#FFF7ED", border: "1.5px dashed #B45309" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#FFF7ED", border: "1.5px dashed #B45309" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#FFF7ED", border: "1.5px dashed #B45309" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#FFF7ED", border: "1.5px dashed #B45309" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A", border: "none" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#FFF7ED", border: "1.5px dashed #B45309" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF", border: "none" }}></span></div></div>
+<svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true" style={{ flex: "none" }}><path d="M2 12h32M26 4l8 8-8 8" fill="none" stroke="#00A878" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+<div style={{ flex: "1 1 240px", minWidth: "0", border: "2px solid #00D49A", borderRadius: "16px", padding: "14px", background: "#F1FBF7" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#007A56", marginBottom: "10px" }}>Na · alles bezet</div><div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: "5px" }}><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#00D49A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#00D49A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#00D49A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#00D49A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#0A0F1A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#00D49A" }}></span><span style={{ height: "22px", borderRadius: "5px", background: "#D3D8DF" }}></span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="app" style={{ background: "#0A0F1A", color: "#FFFFFF", overflow: "hidden" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "96px 24px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
+<div style={{ flex: "1 1 360px", minWidth: "0", position: "relative", height: "520px", display: "flex", justifyContent: "center", alignItems: "center" }}>
+<svg viewBox="0 0 420 520" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }}><circle cx="210" cy="260" r="200" fill="#121A28" /><circle cx="210" cy="260" r="140" fill="#16233A" /><g strokeLinejoin="round" strokeWidth="10" opacity=".9"><polygon points="300,70 360,70 260,165 200,165" fill="#00D49A" stroke="#00D49A" /><polygon points="340,120 400,120 300,215 240,215" fill="#00C28C" stroke="#00C28C" /></g><circle cx="60" cy="120" r="3" fill="#5EE8BF" /><circle cx="380" cy="400" r="4" fill="#5EE8BF" /><circle cx="40" cy="420" r="2.5" fill="#FFFFFF" /></svg>
+<div style={{ position: "relative", width: "250px", height: "500px", background: "#000000", borderRadius: "40px", padding: "10px", boxSizing: "border-box", boxShadow: "0 30px 80px rgba(0,0,0,.5)", border: "1px solid #273142" }}>
+<div style={{ background: "#F5F7F6", borderRadius: "31px", height: "100%", overflow: "hidden", display: "flex", flexDirection: "column", color: "#0A0F1A" }}>
+<div style={{ background: "#00D49A", padding: "26px 18px 46px" }}><div style={{ fontSize: "12px", fontWeight: "600" }}>Week 51 · 14 – 20 dec</div><div style={{ fontSize: "24px", fontWeight: "800" }}>Hoi Lisa</div></div>
+<div style={{ margin: "-30px 12px 0", background: "#0A0F1A", color: "#FFFFFF", borderRadius: "14px", padding: "12px" }}><div style={{ fontSize: "10px", fontWeight: "700", color: "#5EE8BF", letterSpacing: "1px" }}>VOLGENDE DIENST</div><div style={{ fontSize: "16px", fontWeight: "800", marginTop: "3px" }}>Ma 14 · 06:00 – 14:00</div><div style={{ fontSize: "11px", color: "#A3ABB8" }}>Kassa · met Sanne</div></div>
+<div style={{ padding: "12px", display: "flex", flexDirection: "column", gap: "7px" }}>
+<div style={{ fontSize: "12px", fontWeight: "800", display: "flex", justifyContent: "space-between" }}>Deze week<span style={{ color: "#007A56" }}>40 u</span></div>
+<div style={{ background: "#FFFFFF", borderRadius: "10px", padding: "9px 10px", fontSize: "12px", fontWeight: "700", borderLeft: "4px solid #00D49A" }}>Di 15 · Laat 14–22</div>
+<div style={{ background: "#FFFFFF", borderRadius: "10px", padding: "9px 10px", fontSize: "12px", fontWeight: "700", borderLeft: "4px solid #A8F2DA" }}>Wo 16 · Vroeg 06–14</div>
+<div style={{ background: "#FFFFFF", borderRadius: "10px", padding: "9px 10px", fontSize: "12px", fontWeight: "700", borderLeft: "4px solid #5EE8BF" }}>Vr 18 · Tussen 10–18</div>
+<div style={{ background: "#FFFFFF", borderRadius: "10px", padding: "9px 10px", fontSize: "12px", fontWeight: "700", borderLeft: "4px solid #5EE8BF" }}>Za 19 · Tussen 10–18</div>
+</div>
+</div>
+</div>
+</div>
+<div style={{ flex: "1 1 420px", minWidth: "0" }}>
+<div style={{ fontSize: "14px", fontWeight: "700", color: "#5EE8BF", letterSpacing: "1px", textTransform: "uppercase" }}>De medewerker-app</div>
+<h2 style={{ margin: "10px 0 0", fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>Je team heeft het rooster altijd op zak.</h2>
+<p style={{ margin: "16px 0 0", fontSize: "18px", lineHeight: "1.6", color: "#C5CBD5" }}>Geen screenshots meer in de groepsapp. Iedereen logt in met eigen e-mail en wachtwoord en ziet direct wanneer hij moet werken, en met wie.</p>
+<ul style={{ margin: "28px 0 0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
+<li style={{ background: "#121A28", border: "1px solid #273142", borderRadius: "16px", padding: "18px" }}><div style={{ fontWeight: "800", fontSize: "16px" }}>Installeren via de browser</div><div style={{ fontSize: "14px", color: "#A3ABB8", marginTop: "4px", lineHeight: "1.5" }}>iPhone en Android, zonder app store.</div></li>
+<li style={{ background: "#121A28", border: "1px solid #273142", borderRadius: "16px", padding: "18px" }}><div style={{ fontWeight: "800", fontSize: "16px" }}>Altijd actueel</div><div style={{ fontSize: "14px", color: "#A3ABB8", marginTop: "4px", lineHeight: "1.5" }}>Wijzig je het rooster, dan ziet je team het meteen.</div></li>
+<li style={{ background: "#121A28", border: "1px solid #273142", borderRadius: "16px", padding: "18px" }}><div style={{ fontWeight: "800", fontSize: "16px" }}>Beschikbaarheid doorgeven</div><div style={{ fontSize: "14px", color: "#A3ABB8", marginTop: "4px", lineHeight: "1.5" }}>Vrije dagen en vakantie zelf invullen.</div></li>
+<li style={{ background: "#121A28", border: "1px solid #273142", borderRadius: "16px", padding: "18px" }}><div style={{ fontWeight: "800", fontSize: "16px" }}>Uren in één oogopslag</div><div style={{ fontSize: "14px", color: "#A3ABB8", marginTop: "4px", lineHeight: "1.5" }}>Hoeveel diensten en uren deze week.</div></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="prijzen" style={{ maxWidth: "1200px", margin: "0 auto", padding: "96px 24px", boxSizing: "border-box" }}>
+<div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }}>
+<div style={{ fontSize: "14px", fontWeight: "700", color: "#007A56", letterSpacing: "1px", textTransform: "uppercase" }}>Prijzen</div>
+<h2 style={{ margin: "10px 0 0", fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>Eerst 30 dagen gratis.</h2>
+<p style={{ margin: "16px auto 0", fontSize: "18px", lineHeight: "1.6", color: "#545C6B" }}>Maak direct een account aan en plan je eerste week. Bevalt het, dan kies je een pakket.</p>
+</div>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px", marginTop: "48px", maxWidth: "900px", marginLeft: "auto", marginRight: "auto" }}>
+<div style={{ border: "1px solid #E4E7EB", borderRadius: "22px", padding: "32px", display: "flex", flexDirection: "column", gap: "18px" }}>
+<div><div style={{ fontSize: "18px", fontWeight: "800" }}>Eén vestiging</div><div style={{ fontSize: "14px", color: "#545C6B", marginTop: "4px" }}>Voor één tankstation of winkel</div></div>
+<div style={{ fontSize: "44px", fontWeight: "800", letterSpacing: "-1px" }}>n.v.t.<span style={{ fontSize: "16px", color: "#545C6B", fontWeight: "600" }}> / maand</span></div>
+<ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>AI-rooster en planning</li>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>Tot [AANTAL] medewerkers</li>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>Medewerker-app voor iedereen</li>
+</ul>
+<Link href="/inloggen?tab=aanmelden" style={{ marginTop: "auto", textAlign: "center", border: "1.5px solid #0A0F1A", fontWeight: "700", padding: "14px", borderRadius: "12px" }}>30 dagen gratis proberen</Link>
+</div>
+<div style={{ border: "2px solid #00D49A", background: "#F1FBF7", borderRadius: "22px", padding: "32px", display: "flex", flexDirection: "column", gap: "18px", position: "relative" }}>
+<span style={{ position: "absolute", top: "-13px", left: "32px", background: "#00D49A", color: "#0A0F1A", fontSize: "12px", fontWeight: "800", padding: "5px 12px", borderRadius: "999px" }}>Meerdere locaties</span>
+<div><div style={{ fontSize: "18px", fontWeight: "800" }}>Meerdere vestigingen</div><div style={{ fontSize: "14px", color: "#545C6B", marginTop: "4px" }}>Voor ketens en franchisenemers</div></div>
+<div style={{ fontSize: "44px", fontWeight: "800", letterSpacing: "-1px" }}>n.v.t.<span style={{ fontSize: "16px", color: "#545C6B", fontWeight: "600" }}> / vestiging</span></div>
+<ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>Alles van één vestiging</li>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>Medewerkers delen tussen locaties</li>
+<li style={{ display: "flex", gap: "8px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A878" strokeWidth="3" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>Overzicht over alle vestigingen</li>
+</ul>
+<Link href="/inloggen?tab=aanmelden" style={{ marginTop: "auto", textAlign: "center", background: "#00D49A", color: "#0A0F1A", fontWeight: "800", padding: "15px", borderRadius: "12px" }}>30 dagen gratis proberen</Link>
+</div>
+</div>
+</section>
+
+<section id="faq" style={{ background: "#F5F7F6" }}>
+<div style={{ maxWidth: "820px", margin: "0 auto", padding: "96px 24px", boxSizing: "border-box" }}>
+<h2 style={{ margin: "0", textAlign: "center", fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>Veelgestelde vragen</h2>
+<div style={{ marginTop: "40px", display: "flex", flexDirection: "column", gap: "12px" }}>
+<details open style={{ background: "#FFFFFF", borderRadius: "16px", border: "1px solid #E4E7EB", padding: "20px 22px" }}><summary style={{ fontWeight: "800", fontSize: "17px", display: "flex", justifyContent: "space-between", gap: "12px" }}>Moet ik het rooster van de AI zomaar overnemen?<span style={{ color: "#00A878" }}>−</span></summary><p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Nee. De AI doet een voorstel, jij kijkt het na en past aan wat je wilt. Pas als jij op publiceren drukt, ziet je team het.</p></details>
+<details style={{ background: "#FFFFFF", borderRadius: "16px", border: "1px solid #E4E7EB", padding: "20px 22px" }}><summary style={{ fontWeight: "800", fontSize: "17px", display: "flex", justifyContent: "space-between", gap: "12px" }}>Kan ik ook freelancers inplannen?<span style={{ color: "#00A878" }}>+</span></summary><p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Ja. Je zet bij een medewerker het contract op freelancer, met eventueel een uurtarief. De AI plant freelancers standaard pas in als er geen vaste of flexkracht kan. Dat kun je in de regels aanpassen.</p></details>
+<details style={{ background: "#FFFFFF", borderRadius: "16px", border: "1px solid #E4E7EB", padding: "20px 22px" }}><summary style={{ fontWeight: "800", fontSize: "17px", display: "flex", justifyContent: "space-between", gap: "12px" }}>Hoe komt de app op de telefoon van mijn team?<span style={{ color: "#00A878" }}>+</span></summary><p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Iedereen krijgt een uitnodiging per mail, stelt een wachtwoord in en zet de app via de browser op het beginscherm. Op iPhone via Delen → Zet op beginscherm, op Android via het menu → App installeren.</p></details>
+<details style={{ background: "#FFFFFF", borderRadius: "16px", border: "1px solid #E4E7EB", padding: "20px 22px" }}><summary style={{ fontWeight: "800", fontSize: "17px", display: "flex", justifyContent: "space-between", gap: "12px" }}>Werkt het ook als we 24 uur per dag open zijn?<span style={{ color: "#00A878" }}>+</span></summary><p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Zeker. Je maakt zelf je diensten aan, ook nachtdiensten over middernacht. De AI houdt rekening met de rust na een nachtdienst.</p></details>
+<details style={{ background: "#FFFFFF", borderRadius: "16px", border: "1px solid #E4E7EB", padding: "20px 22px" }}><summary style={{ fontWeight: "800", fontSize: "17px", display: "flex", justifyContent: "space-between", gap: "12px" }}>Wat gebeurt er na de 30 gratis dagen?<span style={{ color: "#00A878" }}>+</span></summary><p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#545C6B" }}>Je kiest een pakket of stopt, er wordt niets automatisch afgeschreven. Je hebt geen creditcard nodig om te starten.</p></details>
+</div>
+</div>
+</section>
+
+<section style={{ padding: "0 24px 96px", background: "#F5F7F6" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", background: "#00D49A", borderRadius: "28px", padding: "56px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "center", justifyContent: "space-between", overflow: "hidden", position: "relative" }}>
+<svg width="360" height="260" viewBox="0 0 360 260" aria-hidden="true" style={{ position: "absolute", right: "-40px", top: "-20px", opacity: ".25" }}><g strokeLinejoin="round" strokeWidth="20"><polygon points="170,20 270,20 110,160 10,160" fill="#0A0F1A" stroke="#0A0F1A" /><polygon points="250,100 350,100 190,240 90,240" fill="#0A0F1A" stroke="#0A0F1A" /></g></svg>
+<div style={{ position: "relative", maxWidth: "620px" }}><h2 style={{ margin: "0", fontSize: "42px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "800" }}>Volgende week al ingepland?</h2><p style={{ margin: "12px 0 0", fontSize: "18px", lineHeight: "1.6", color: "#0A2A20" }}>Maak je account aan, zet je team erin en laat de AI je eerste rooster maken.</p></div>
+<Link href="/inloggen?tab=aanmelden" style={{ position: "relative", background: "#0A0F1A", color: "#FFFFFF", fontWeight: "800", fontSize: "17px", padding: "18px 28px", borderRadius: "12px" }}>Start 30 dagen gratis</Link>
+</div>
+</section>
+
+<footer style={{ background: "#0A0F1A", color: "#C5CBD5" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "56px 24px 32px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "40px", justifyContent: "space-between" }}>
+<div style={{ flex: "1 1 260px", maxWidth: "340px" }}><div style={{ display: "flex", alignItems: "center", gap: "10px" }}><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g strokeLinejoin="round" strokeWidth="3"><polygon points="20,2 31,2 12,20 1,20" fill="#00D49A" stroke="#00D49A" /><polygon points="28,12 39,12 20,30 9,30" fill="#00C28C" stroke="#00C28C" /></g></svg><span style={{ fontWeight: "800", fontSize: "23px", letterSpacing: "-.5px", color: "#FFFFFF" }}>Staff<span style={{ color: "#00D49A" }}>Syncer</span></span></div><p style={{ margin: "14px 0 0", fontSize: "14px", lineHeight: "1.6" }}>AI-personeelsplanning voor tankstations, winkels en iedereen die in diensten werkt.</p></div>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "56px", fontSize: "14px" }}>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Product</strong><Link href="#functies" style={{ color: "#C5CBD5" }}>Functies</Link><Link href="#app" style={{ color: "#C5CBD5" }}>Medewerker-app</Link><Link href="#prijzen" style={{ color: "#C5CBD5" }}>Prijzen</Link></div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Account</strong><Link href="/inloggen" style={{ color: "#C5CBD5" }}>Inloggen</Link><Link href="/inloggen?tab=aanmelden" style={{ color: "#C5CBD5" }}>Account aanmaken</Link></div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Contact</strong><Link href="mailto:support@staffsyncer.com" style={{ color: "#C5CBD5" }}>support@staffsyncer.com</Link><Link href="#" style={{ color: "#C5CBD5" }}>Privacy</Link><Link href="#" style={{ color: "#C5CBD5" }}>Voorwaarden</Link></div>
+</div>
+</div>
+<div style={{ maxWidth: "1200px", margin: "0 auto", padding: "18px 24px 28px", boxSizing: "border-box", borderTop: "1px solid #273142", fontSize: "13px", color: "#8A93A2" }}>© 2026 StaffSyncer</div>
+</footer>
+</div>
   );
 }

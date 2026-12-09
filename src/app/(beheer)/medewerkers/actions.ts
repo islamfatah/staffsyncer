@@ -1,0 +1,94 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/session";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { AVATAR_COLORS, CONTRACTS, LEVELS, SKILLS } from "@/lib/types";
+
+export type FormState = { ok?: boolean; error?: string; message?: string };
+
+function num(v: FormDataEntryValue | null): number | null {
+  if (v == null || String(v).trim() === "") return null;
+  const n = Number(String(v).replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+export async function saveEmployee(_prev: FormState, fd: FormData): Promise<FormState> {
+  const { supabase, location } = await requireAdmin();
+  const id = String(fd.get("id") || "");
+  const full_name = String(fd.get("full_name") || "").trim();
+  const email = String(fd.get("email") || "").trim().toLowerCase() || null;
+  const level = String(fd.get("level"));
+  const contract = String(fd.get("contract"));
+  if (!full_name) return { error: "Vul een naam in." };
+  if (!LEVELS.some((l) => l.value === level) || !CONTRACTS.some((c) => c.value === contract)) return { error: "Kies ervaring en contract." };
+
+  const row = {
+    location_id: location.id,
+    full_name,
+    email,
+    level,
+    contract,
+    min_hours: num(fd.get("min_hours")) ?? 0,
+    max_hours: contract === "freelancer" && !fd.get("max_hours") ? null : num(fd.get("max_hours")),
+    hourly_rate: num(fd.get("hourly_rate")),
+    skills: fd.getAll("skills").map(String).filter((s) => SKILLS.includes(s)),
+    active: id ? fd.get("active") === "on" : true,
+  };
+
+  if (id) {
+    const { error } = await supabase.from("employees").update(row).eq("id", id).eq("location_id", location.id);
+    if (error) return { error: error.message };
+  } else {
+    const { count } = await supabase.from("employees").select("id", { count: "exact", head: true }).eq("location_id", location.id);
+    const { data, error } = await supabase
+      .from("employees")
+      .insert({ ...row, color: AVATAR_COLORS[(count ?? 0) % AVATAR_COLORS.length] })
+      .select("id")
+      .single();
+    if (error) return { error: error.message };
+    if (email && fd.get("invite") === "on") {
+      const inv = await inviteById(data.id);
+      revalidatePath("/medewerkers");
+      return inv.error ? { ok: true, message: `Opgeslagen, maar uitnodigen lukte niet: ${inv.error}` } : { ok: true, message: `${full_name} is toegevoegd en uitgenodigd voor de app.` };
+    }
+  }
+  revalidatePath("/medewerkers");
+  return { ok: true, message: id ? "Wijzigingen opgeslagen." : `${full_name} is toegevoegd.` };
+}
+
+export async function deleteEmployee(id: string) {
+  const { supabase, location } = await requireAdmin();
+  const { error } = await supabase.from("employees").delete().eq("id", id).eq("location_id", location.id);
+  revalidatePath("/medewerkers");
+  return { error: error?.message };
+}
+
+export async function inviteEmployee(id: string) {
+  await requireAdmin();
+  const r = await inviteById(id);
+  revalidatePath("/medewerkers");
+  return r;
+}
+
+async function inviteById(id: string): Promise<{ error?: string }> {
+  const { supabase, location, profile } = await requireAdmin();
+  const { data: emp } = await supabase.from("employees").select("*").eq("id", id).eq("location_id", location.id).single();
+  if (!emp) return { error: "Medewerker niet gevonden" };
+  if (!emp.email) return { error: "Geen e-mailadres ingevuld" };
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return { error: "SUPABASE_SERVICE_ROLE_KEY ontbreekt" };
+
+  const admin = createAdminClient();
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const { data, error } = await admin.auth.admin.inviteUserByEmail(emp.email, {
+    redirectTo: `${site}/auth/callback?next=/app/wachtwoord`,
+    data: { full_name: emp.full_name },
+  });
+  if (error || !data.user) return { error: error?.message ?? "Uitnodigen mislukt" };
+
+  const { error: pErr } = await admin
+    .from("profiles")
+    .upsert({ id: data.user.id, org_id: profile.org_id, location_id: location.id, role: "employee", full_name: emp.full_name }, { onConflict: "id" });
+  if (pErr) return { error: pErr.message };
+  await admin.from("employees").update({ profile_id: data.user.id, invited_at: new Date().toISOString() }).eq("id", emp.id);
+  return {};
+}
