@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ADMIN_PATHS = ["/rooster", "/medewerkers", "/bezetting", "/beschikbaarheid", "/instellingen"];
+const ADMIN_PATHS = ["/rooster", "/medewerkers", "/bezetting", "/beschikbaarheid", "/instellingen", "/excel"];
 const APP_PUBLIC = ["/app/login", "/app/installeren", "/app/wachtwoord"];
 
 export async function proxy(request: NextRequest) {

@@ -92,6 +92,31 @@ Nodig:
 
 Op iPhone werkt het alleen als de app op het beginscherm staat (iOS 16.4+). Op Android werkt het in Chrome.
 
+## Excel-koppeling (OneDrive)
+
+StaffSyncer kan een gedeeld Excel-rooster in OneDrive of SharePoint bijwerken als je publiceert. Je beheert het onder Beheer → Excel. Zo werkt het:
+
+1. De beheerder logt in met Microsoft.
+2. Hij plakt de deellink van het bestand.
+3. De AI (Claude) leest het bestand en stelt vragen over wat onduidelijk is.
+4. De beheerder controleert de koppeling van de namen en codes.
+5. Bij elke publicatie worden alleen de dagcellen van gekoppelde medewerkers aangepast. Opmaak en formules blijven staan.
+
+Eenmalig instellen, een gratis Microsoft app-registratie:
+
+1. Ga naar **portal.azure.com → Microsoft Entra ID → App registrations → New registration**.
+   - Name: `StaffSyncer`
+   - Supported account types: **Accounts in any organizational directory and personal Microsoft accounts**
+   - Redirect URI: kies **Web** en vul `https://staffsyncer.com/api/microsoft/callback` in
+2. Ga naar **Certificates & secrets → New client secret** en kopieer de **Value**.
+3. Ga naar **API permissions → Add → Microsoft Graph → Delegated** en voeg `Files.ReadWrite.All`, `User.Read` en `offline_access` toe.
+4. Zet in Netlify deze variabelen:
+   - `MS_CLIENT_ID`: de Application (client) ID
+   - `MS_CLIENT_SECRET`: de secret value
+   - `TOKEN_ENCRYPTION_KEY`: een lange willekeurige tekst
+
+Krijgt een gebruiker bij het inloggen "goedkeuring van beheerder vereist"? Dan blokkeert het bedrijf het koppelen van externe apps. De IT-afdeling moet StaffSyncer dan eerst goedkeuren.
+
 ## Database-updates
 
 Heb je `schema.sql` al eerder gedraaid? Draai dan de updates op volgorde in de SQL Editor. Ze zijn veilig om opnieuw te draaien.
@@ -101,6 +126,7 @@ Heb je `schema.sql` al eerder gedraaid? Draai dan de updates op volgorde in de S
 - `004_alleen_beheerder_beschikbaarheid.sql`: alleen de beheerder wijzigt beschikbaarheid
 - `005_eigen_taken.sql`: eigen taken ("Kan werken op") per vestiging
 - `006_excel_codes.sql`: Excel-code per dienst (KV, KL, N, …)
+- `007_excel.sql`: koppeling met het gedeelde Excel-bestand in OneDrive
 
 ## Lokaal draaien
 

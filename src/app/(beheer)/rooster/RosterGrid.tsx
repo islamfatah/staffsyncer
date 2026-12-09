@@ -67,7 +67,7 @@ export function RosterGrid({ weekStart, days, rows, employees, busy, unpublished
         <button className="btn btn-outline" disabled={pending || unpublished === 0} onClick={() =>
             start(async () => {
               const r = await publishWeekAction(weekStart);
-              setMessage(r.error ? `Er ging iets mis: ${r.error}` : `Rooster gepubliceerd. Je team ziet het nu in de app${r.sent ? ` en ${r.sent} apparaat/apparaten kreeg een melding` : ""}.`);
+              setMessage(r.error ? `Er ging iets mis: ${r.error}` : `Rooster gepubliceerd. Je team ziet het nu in de app${r.sent ? ` en ${r.sent} apparaat/apparaten kreeg een melding` : ""}.${r.excel ? ` ${r.excel}` : ""}`);
               router.refresh();
             })
           }>

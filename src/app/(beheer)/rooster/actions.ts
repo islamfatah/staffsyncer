@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/session";
 import { fillWeek } from "@/lib/roster";
 import { addDays, isISODate, isoWeekNumber, weekStartOf } from "@/lib/dates";
 import { notify } from "@/lib/push";
+import { syncExcel } from "@/lib/excel-sync";
 
 function safeWeek(w: string) {
   if (!isISODate(w)) throw new Error("Ongeldige week");
@@ -66,7 +67,14 @@ export async function publishWeekAction(week: string) {
       tag: `rooster-${start}`,
     });
   }
-  return { error: undefined, sent };
+  // update the shared Excel file in OneDrive, if linked
+  let excel: string | undefined;
+  const { data: xs } = await supabase.from("excel_settings").select("auto_sync, confirmed, item_id").eq("location_id", location.id).maybeSingle();
+  if (xs?.item_id && xs.confirmed && xs.auto_sync) {
+    const r = await syncExcel(supabase, location.id, Array.from({ length: 7 }, (_, i) => addDays(start, i)));
+    excel = r.ok ? `Excel bijgewerkt (${r.written} cellen).` : r.issues.join(" ");
+  }
+  return { error: undefined, sent, excel };
 }
 
 export async function addAssignmentAction(date: string, shiftTypeId: string, employeeId: string) {

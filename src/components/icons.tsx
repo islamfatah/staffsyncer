@@ -43,3 +43,6 @@ export const IconTrash = ({ size = 16, className }: P) => (
 export const IconSend = ({ size = 20, className }: P) => (
   <svg {...base(size)} strokeWidth={2.5} className={className}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
+export const IconSheet = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18" /></svg>
+);

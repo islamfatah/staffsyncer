@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
-import { IconCalendar, IconCalendarCheck, IconClock, IconLogout, IconSettings, IconUsers } from "./icons";
+import { IconCalendar, IconCalendarCheck, IconClock, IconLogout, IconSettings, IconSheet, IconUsers } from "./icons";
 import { signOut } from "@/app/actions/auth";
 
 const NAV = [
@@ -10,6 +10,7 @@ const NAV = [
   { href: "/medewerkers", label: "Medewerkers", Icon: IconUsers },
   { href: "/bezetting", label: "Diensten & bezetting", Icon: IconClock },
   { href: "/beschikbaarheid", label: "Beschikbaarheid", Icon: IconCalendarCheck },
+  { href: "/excel", label: "Excel", Icon: IconSheet },
   { href: "/instellingen", label: "Instellingen", Icon: IconSettings },
 ];
 
