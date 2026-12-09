@@ -74,7 +74,7 @@ export default function Privacy() {
           <tr><th>Partij</th><th>Waarvoor</th><th>Waar</th></tr>
         </thead>
         <tbody>
-          <tr><td>Supabase</td><td>Database, inloggen en e-mail voor accounts</td><td>EU (Frankfurt)</td></tr>
+          <tr><td>Supabase</td><td>Database, inloggen en e-mail voor accounts</td><td>EU (Stockholm, Zweden)</td></tr>
           <tr><td>Netlify</td><td>Hosting van de website en de app</td><td>VS en wereldwijd netwerk</td></tr>
           <tr><td>Anthropic</td><td>AI-chat (alleen als die gebruikt wordt)</td><td>VS</td></tr>
           <tr><td>Google, Apple, Mozilla</td><td>Pushmeldingen afleveren op je telefoon of browser</td><td>Wereldwijd</td></tr>
