@@ -86,7 +86,7 @@ function Stat({ label, value, suffix, warn }: { label: string; value: string; su
   return (
     <div className="card px-4 py-3.5">
       <div className="text-[13px] font-semibold text-muted">{label}</div>
-      <div className={`font-condensed text-[34px] font-bold ${warn ? "text-warn" : "text-ink"}`}>
+      <div className={`font-condensed text-[30px] font-bold tracking-tight ${warn ? "text-warn" : "text-ink"}`}>
         {value} {suffix && <span className="text-xl text-muted">{suffix}</span>}
       </div>
     </div>

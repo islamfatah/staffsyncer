@@ -24,7 +24,7 @@ export default async function AppBeschikbaarheid({ searchParams }: { searchParam
   const dates: Record<string, DateStatus> = Object.fromEntries((d.data ?? []).map((r) => [r.date, r.status]));
   return (
     <div className="px-3 pt-6">
-      <h1 className="px-1 pb-4 font-condensed text-[32px] font-extrabold">Beschikbaarheid</h1>
+      <h1 className="px-1 pb-4 font-condensed text-[28px] font-extrabold tracking-tight">Beschikbaarheid</h1>
       <SelfAvailability employeeId={employee.id} shifts={(s.data ?? []) as ShiftType[]} weekly={weekly} dates={dates} year={year} month0={month0} />
     </div>
   );

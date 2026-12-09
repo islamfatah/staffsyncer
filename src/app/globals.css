@@ -15,9 +15,9 @@
   --color-warn: #b45309;
   --color-warn-50: #fff7ed;
   --color-warn-700: #92400e;
-  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-condensed: "Barlow Condensed", "Barlow", sans-serif;
+  --font-condensed: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 html,

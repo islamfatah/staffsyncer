@@ -9,7 +9,7 @@ export default async function Profiel() {
   const { user, profile, employee } = await requireEmployee();
   return (
     <div className="flex flex-col gap-3 px-4 pt-6">
-      <h1 className="font-condensed text-[32px] font-extrabold">Profiel</h1>
+      <h1 className="font-condensed text-[28px] font-extrabold tracking-tight">Profiel</h1>
       <div className="card flex items-center gap-3.5 p-4">
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand font-display text-lg font-extrabold">{(profile?.full_name || user.email || "?").split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}</span>
         <div><div className="text-lg font-bold">{profile?.full_name ?? employee?.full_name}</div><div className="text-sm text-muted">{user.email}</div></div>

@@ -44,7 +44,7 @@ export function AppLogin() {
       </div>
       <form action={login} className="relative -mt-7 flex flex-1 flex-col gap-4 rounded-t-[28px] bg-white px-6 pb-6 pt-7">
         <div>
-          <h1 className="font-condensed text-[34px] font-extrabold leading-tight">{greet}</h1>
+          <h1 className="font-condensed text-[30px] font-extrabold tracking-tight leading-tight">{greet}</h1>
           <p className="mt-1.5 text-[15px] text-[#4A5364]">Log in om je rooster te bekijken.</p>
         </div>
         <div className="flex flex-col gap-1.5"><label htmlFor="a-mail" className="label">E-mailadres</label><input id="a-mail" name="email" type="email" autoComplete="email" required className="input h-[50px] rounded-xl border-[1.5px] text-base" /></div>

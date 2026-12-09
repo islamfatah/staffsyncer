@@ -130,7 +130,7 @@ function EmployeeForm({ employee, onDone }: { employee: Employee | null; onDone:
       <div className="flex items-center gap-3.5 bg-brand p-4 text-ink">
         <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff" opacity=".25" /><circle cx="32" cy="24" r="10" fill="#fff" /><path d="M14 52c2-10 9-15 18-15s16 5 18 15z" fill="#fff" /><circle cx="48" cy="16" r="9" fill="#0A0F1A" /><path d="M48 12v8M44 16h8" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
         <div>
-          <h2 className="font-condensed text-[26px] font-extrabold">{employee ? "Medewerker bewerken" : "Medewerker toevoegen"}</h2>
+          <h2 className="font-condensed text-[22px] font-extrabold tracking-tight">{employee ? "Medewerker bewerken" : "Medewerker toevoegen"}</h2>
           <div className="text-[13px]">{employee ? employee.full_name : "Krijgt een uitnodiging voor de app"}</div>
         </div>
       </div>

@@ -57,7 +57,7 @@ export default async function MijnRooster() {
                 <span className="font-condensed text-[28px] font-extrabold leading-none">{Number(next.date.slice(8))}</span>
               </div>
               <div>
-                <div className="font-condensed text-[26px] font-bold leading-tight">{shiftById.get(next.shift_type_id)?.name} · {hhmm(shiftById.get(next.shift_type_id)?.start_time ?? "")} – {hhmm(shiftById.get(next.shift_type_id)?.end_time ?? "")}</div>
+                <div className="font-condensed text-[22px] font-bold tracking-tight leading-tight">{shiftById.get(next.shift_type_id)?.name} · {hhmm(shiftById.get(next.shift_type_id)?.start_time ?? "")} – {hhmm(shiftById.get(next.shift_type_id)?.end_time ?? "")}</div>
                 <div className="text-sm text-[#A3ABB8]">{withWho(next) ? `Samen met ${withWho(next)}` : "Rooster gepubliceerd"}</div>
               </div>
             </div>
@@ -90,7 +90,7 @@ function Header({ first, week, children }: { first: string; week?: string; child
     <div>
       <div className="relative overflow-hidden bg-brand px-5 pb-[74px] pt-7 text-ink">
         <div className="text-sm">{week}</div>
-        <h1 className="font-condensed text-[34px] font-extrabold leading-none">Hoi {first || "daar"}</h1>
+        <h1 className="font-condensed text-[30px] font-extrabold tracking-tight leading-none">Hoi {first || "daar"}</h1>
       </div>
       {children}
     </div>

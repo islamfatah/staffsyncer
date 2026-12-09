@@ -47,7 +47,7 @@ export function SetPassword() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 bg-white px-6">
       <Logo />
       <div>
-        <h1 className="font-condensed text-[34px] font-extrabold leading-tight">Kies je wachtwoord</h1>
+        <h1 className="font-condensed text-[30px] font-extrabold tracking-tight leading-tight">Kies je wachtwoord</h1>
         <p className="mt-1.5 text-muted">Hiermee log je voortaan in op de StaffSyncer-app.</p>
       </div>
       <form action={save} className="flex flex-col gap-4">

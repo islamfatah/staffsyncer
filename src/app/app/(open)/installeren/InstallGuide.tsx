@@ -23,7 +23,7 @@ export function InstallGuide() {
       <div className="flex flex-col items-center bg-ink px-6 pt-7 text-white">
         <div className="self-stretch">
           <div className="text-xs font-bold uppercase tracking-[1.5px] text-[#5EE8BF]">Geen app store nodig</div>
-          <h1 className="mt-1 font-condensed text-[32px] font-extrabold leading-tight">Zet StaffSyncer op je telefoon</h1>
+          <h1 className="mt-1 font-condensed text-[28px] font-extrabold tracking-tight leading-tight">Zet StaffSyncer op je telefoon</h1>
         </div>
         <svg viewBox="0 0 300 190" className="mt-3.5 h-[190px] w-[300px]" role="img" aria-label="Telefoon met het StaffSyncer-icoon op het beginscherm">
           <circle cx="150" cy="120" r="92" fill="#161D2B" />
