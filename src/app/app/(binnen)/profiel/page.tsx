@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireEmployee } from "@/lib/session";
 import { signOut } from "@/app/actions/auth";
 import { LEVELS, CONTRACTS } from "@/lib/types";
+import { PushToggle } from "@/components/PushToggle";
 
 export const metadata = { title: "Profiel" };
 
@@ -21,6 +22,7 @@ export default async function Profiel() {
           <div><div className="text-muted">Uren per week</div><div className="font-bold">{employee.max_hours == null ? "Op aanvraag" : `${employee.min_hours} – ${employee.max_hours}`}</div></div>
         </div>
       )}
+      <PushToggle />
       <Link href="/app/installeren" className="card p-4 font-semibold">App op je beginscherm zetten →</Link>
       <Link href="/app/wachtwoord" className="card p-4 font-semibold">Wachtwoord wijzigen →</Link>
       <form action={signOut}>

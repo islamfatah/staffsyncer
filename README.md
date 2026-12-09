@@ -77,6 +77,22 @@ Voeg in Netlify onder **Domain management** het domein `staffsyncer.com` toe. Pa
 
 ---
 
+## Pushmeldingen
+
+Medewerkers zetten meldingen aan in de app, onder Rooster of Profiel. Daarna krijgen ze:
+
+- een melding als jij het rooster publiceert
+- een herinnering 12 uur voor hun dienst, via de Netlify-functie `netlify/functions/shift-reminders.mts` die elk uur draait
+
+Beheerders krijgen een melding als iemand vrij of vakantie doorgeeft.
+
+Nodig:
+
+1. Draai `supabase/002_pushmeldingen.sql` in Supabase. Niet nodig als je `schema.sql` na deze update hebt gedraaid.
+2. Zet in Netlify `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` en `VAPID_SUBJECT`. Een nieuw sleutelpaar maak je met `npx web-push generate-vapid-keys`.
+
+Op iPhone werkt het alleen als de app op het beginscherm staat (iOS 16.4+). Op Android werkt het in Chrome.
+
 ## Lokaal draaien
 
 ```bash
@@ -106,6 +122,6 @@ public/manifest.webmanifest, public/sw.js   installeerbare app
 ## Nog niet ingebouwd
 
 - Betalen met Stripe na de proefperiode
-- Push- en e-mailmeldingen: de schakelaars staan al in Instellingen en worden opgeslagen, maar er gaat nog niks de deur uit
+- E-mailmeldingen (pushmeldingen werken wel)
 - Diensten ruilen tussen medewerkers
 - Meerdere vestigingen per account: de database is er al op voorbereid

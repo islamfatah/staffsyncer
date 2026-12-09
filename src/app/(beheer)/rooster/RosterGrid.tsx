@@ -63,7 +63,13 @@ export function RosterGrid({ weekStart, days, rows, employees, busy, unpublished
         >
           <IconSparkle /> {pending ? "Bezig…" : "Laat AI het rooster invullen"}
         </button>
-        <button className="btn btn-outline" disabled={pending || unpublished === 0} onClick={() => run(() => publishWeekAction(weekStart), "Rooster gepubliceerd. Je team ziet het nu in de app.")}>
+        <button className="btn btn-outline" disabled={pending || unpublished === 0} onClick={() =>
+            start(async () => {
+              const r = await publishWeekAction(weekStart);
+              setMessage(r.error ? `Er ging iets mis: ${r.error}` : `Rooster gepubliceerd. Je team ziet het nu in de app${r.sent ? ` en ${r.sent} apparaat/apparaten kreeg een melding` : ""}.`);
+              router.refresh();
+            })
+          }>
           Publiceren naar app {unpublished > 0 && <span className="rounded-full bg-ink px-2 text-xs text-white">{unpublished}</span>}
         </button>
         <button className="btn text-brand-700" disabled={pending} onClick={() => run(() => undoAiAction(weekStart), "AI-diensten die nog niet gepubliceerd waren zijn weggehaald.")}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PushToggle } from "@/components/PushToggle";
 import { requireEmployee } from "@/lib/session";
 import { DAY_SHORT, addDays, hhmm, isoWeekNumber, shiftHours, shortDate, todayISO, weekStartOf, weekdayIndex } from "@/lib/dates";
 import type { Assignment, Employee, ShiftType } from "@/lib/types";
@@ -68,6 +69,7 @@ export default async function MijnRooster() {
       </div>
 
       <div className="flex flex-col gap-2.5 px-4 pt-5">
+        <PushToggle variant="banner" />
         <div className="flex items-baseline justify-between"><h2 className="text-[17px] font-bold">Komende diensten</h2><span className="text-sm font-bold text-brand-700">deze week {hours} u</span></div>
         {list.map((a) => {
           const sh = shiftById.get(a.shift_type_id);

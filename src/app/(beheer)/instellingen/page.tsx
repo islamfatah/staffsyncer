@@ -6,6 +6,7 @@ import { daysUntil } from "@/lib/dates";
 import { saveRules } from "../bezetting/actions";
 import { saveCompany, saveLocation, saveProfile } from "./actions";
 import { PasswordButton } from "./PasswordButton";
+import { PushToggle } from "@/components/PushToggle";
 
 export const metadata = { title: "Instellingen" };
 
@@ -61,6 +62,7 @@ export default async function InstellingenPage() {
             <div><strong>Wachtwoord</strong><div className="text-muted">Je krijgt een mail met een link om het te wijzigen</div></div>
             <PasswordButton />
           </div>
+          <div className="mx-5 mb-4"><PushToggle /></div>
           <div className="px-5 pb-5">
             <div className="label mb-2">Beheerders</div>
             {(admins as Profile[] | null)?.map((a) => (
