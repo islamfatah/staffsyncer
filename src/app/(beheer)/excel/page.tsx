@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { requireAdmin } from "@/lib/session";
 import { msConfigured, redirectUri } from "@/lib/microsoft";
@@ -9,6 +10,7 @@ export const metadata = { title: "Excel" };
 
 export default async function ExcelPage({ searchParams }: { searchParams: Promise<{ fout?: string; gekoppeld?: string }> }) {
   const { supabase, location } = await requireAdmin();
+  if (!msConfigured()) redirect("/rooster");
   const sp = await searchParams;
   const [{ data: s }, { data: emps }, { data: shifts }] = await Promise.all([
     supabase.from("excel_settings").select("ms_email, file_name, web_url, item_id, layout, name_map, confirmed, auto_sync, last_sync_at, last_sync_status").eq("location_id", location.id).maybeSingle(),

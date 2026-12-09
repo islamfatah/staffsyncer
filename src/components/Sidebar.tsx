@@ -24,6 +24,15 @@ export function Sidebar({ locationName, userName, excelSoon = false }: { locatio
       <div className="flex flex-wrap gap-1.5 lg:flex-col">
         {NAV.map(({ href, label, Icon }) => {
           const active = path === href || path.startsWith(href + "/");
+          if (href === "/excel" && excelSoon) {
+            return (
+              <span key={href} aria-disabled="true" title="Binnenkort beschikbaar" className="flex cursor-not-allowed items-center gap-3 rounded-[10px] px-3 py-3 font-medium text-[#6B7385]">
+                <Icon />
+                {label}
+                <span className="ml-auto rounded-full bg-ink-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#A3ABB8]">Binnenkort</span>
+              </span>
+            );
+          }
           return (
             <Link
               key={href}
@@ -32,7 +41,6 @@ export function Sidebar({ locationName, userName, excelSoon = false }: { locatio
             >
               <Icon />
               {label}
-              {href === "/excel" && excelSoon && <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink">Binnenkort</span>}
             </Link>
           );
         })}
