@@ -70,7 +70,7 @@ export default async function InstellingenPage() {
           </div>
           <div className="mx-5 mb-4"><PushToggle /></div>
           <div className="px-5 pb-5">
-            <AdminManager me={user.id} admins={admins.map((a) => ({ id: a.id, name: a.full_name || "Zonder naam", role: a.role }))} candidates={candidates} />
+            <AdminManager me={user.id} admins={admins.map((a) => ({ id: a.id, name: a.full_name || "Zonder naam", role: a.role, inRoster: linkedIds.has(a.id) }))} candidates={candidates} />
           </div>
         </section>
 

@@ -2,9 +2,9 @@
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { LoadingDots } from "@/components/LoadingDots";
-import { inviteAdmin, makeAdmin, removeAdmin, type InviteState } from "./actions";
+import { deleteAdmin, inviteAdmin, makeAdmin, removeAdmin, type InviteState } from "./actions";
 
-type Person = { id: string; name: string; role?: string };
+type Person = { id: string; name: string; role?: string; inRoster?: boolean };
 
 export function AdminManager({ me, admins, candidates }: { me: string; admins: Person[]; candidates: Person[] }) {
   const router = useRouter();
@@ -33,9 +33,23 @@ export function AdminManager({ me, admins, candidates }: { me: string; admins: P
             <div className="text-muted">{a.role === "owner" ? "Eigenaar" : "Beheerder"}</div>
           </div>
           {a.role === "admin" && a.id !== me && (
-            <button disabled={pending} onClick={() => confirm(`${a.name} geen beheerder meer maken?`) && run(() => removeAdmin(a.id), `${a.name} is geen beheerder meer.`)} className="rounded-lg px-2.5 py-2 text-[13px] font-semibold text-muted hover:bg-[#F3F5F7] hover:text-ink">
-              Weghalen
-            </button>
+            <div className="flex flex-none flex-wrap justify-end gap-1">
+              {a.inRoster && (
+                <button disabled={pending} onClick={() => confirm(`${a.name} geen beheerder meer maken? Hij of zij blijft medewerker en houdt de app.`) && run(() => removeAdmin(a.id), `${a.name} is nu weer gewone medewerker.`)} className="rounded-lg px-2.5 py-2 text-[13px] font-semibold text-muted hover:bg-[#F3F5F7] hover:text-ink">
+                  Geen beheerder meer
+                </button>
+              )}
+              <button
+                disabled={pending}
+                onClick={() =>
+                  confirm(`${a.name} helemaal verwijderen? Het account wordt gewist en ${a.inRoster ? "de persoon kan niet meer inloggen in de app (blijft wel in het rooster staan)" : "de persoon kan niet meer inloggen"}.`) &&
+                  run(() => deleteAdmin(a.id), `${a.name} is verwijderd.`)
+                }
+                className="rounded-lg px-2.5 py-2 text-[13px] font-semibold text-warn-700 hover:bg-warn-50"
+              >
+                Verwijderen
+              </button>
+            </div>
           )}
         </div>
       ))}

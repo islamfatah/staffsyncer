@@ -98,3 +98,17 @@ export async function inviteAdmin(_prev: InviteState, fd: FormData): Promise<Inv
   revalidatePath("/instellingen");
   return pErr ? { error: pErr.message } : { message: `${full_name} is uitgenodigd als beheerder.` };
 }
+
+/** Delete a manager's account completely (login gone). If they were also in the roster, they stay there without app access. */
+export async function deleteAdmin(profileId: string) {
+  const { admin, org, user } = await adminContext();
+  if (profileId === user.id) return { error: "Je kunt jezelf niet verwijderen." };
+  const { data: target } = await admin.from("profiles").select("id, org_id, role").eq("id", profileId).maybeSingle();
+  if (!target || target.org_id !== org.id) return { error: "Gebruiker niet gevonden" };
+  if (target.role === "owner") return { error: "De eigenaar kun je niet verwijderen." };
+  if (target.role === "employee") return { error: "Dit is geen beheerder." };
+  const { error } = await admin.auth.admin.deleteUser(profileId);
+  revalidatePath("/instellingen");
+  revalidatePath("/medewerkers");
+  return { error: error?.message };
+}
