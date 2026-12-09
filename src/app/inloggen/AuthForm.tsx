@@ -15,7 +15,9 @@ export function AuthForm() {
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function onLogin(fd: FormData) {
+  async function onLogin(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     setBusy(true);
     setError(null);
     const supabase = createClient();
@@ -30,7 +32,9 @@ export function AuthForm() {
     router.refresh();
   }
 
-  async function onSignup(fd: FormData) {
+  async function onSignup(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     if (!fd.get("terms")) {
       setError("Ga akkoord met de voorwaarden om verder te gaan.");
       return;
@@ -85,7 +89,7 @@ export function AuthForm() {
               <p className="mt-2 text-muted">{info}</p>
             </div>
           ) : tab === "login" ? (
-            <form action={onLogin} className="mt-8 flex flex-col gap-4">
+            <form onSubmit={onLogin} className="mt-8 flex flex-col gap-4">
               <div>
                 <h1 className="text-[34px] font-extrabold leading-tight tracking-tight">Welkom terug</h1>
                 <p className="mt-2 text-muted">Log in om je rooster te beheren.</p>
@@ -98,7 +102,7 @@ export function AuthForm() {
               <p className="text-center text-sm text-muted">Medewerker? Log in via de <Link href="/app/login" className="font-bold text-brand-700">StaffSyncer-app</Link>.</p>
             </form>
           ) : (
-            <form action={onSignup} className="mt-8 flex flex-col gap-3.5">
+            <form onSubmit={onSignup} className="mt-8 flex flex-col gap-3.5">
               <div>
                 <h1 className="text-[34px] font-extrabold leading-tight tracking-tight">Start 30 dagen gratis</h1>
                 <p className="mt-2 text-muted">Geen creditcard nodig. Binnen een paar minuten plan je je eerste week.</p>

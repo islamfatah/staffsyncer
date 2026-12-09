@@ -29,7 +29,9 @@ export function SetPassword() {
     }
   }, []);
 
-  async function save(fd: FormData) {
+  async function save(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     const pw = String(fd.get("password"));
     if (pw.length < 8) return setError("Kies minimaal 8 tekens.");
     if (pw !== String(fd.get("password2"))) return setError("De wachtwoorden zijn niet hetzelfde.");
@@ -51,7 +53,7 @@ export function SetPassword() {
         <h1 className="font-condensed text-[30px] font-extrabold tracking-tight leading-tight">Kies je wachtwoord</h1>
         <p className="mt-1.5 text-muted">Hiermee log je voortaan in op de StaffSyncer-app.</p>
       </div>
-      <form action={save} className="flex flex-col gap-4">
+      <form onSubmit={save} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5"><label htmlFor="pw" className="label">Nieuw wachtwoord</label><input id="pw" name="password" type="password" autoComplete="new-password" required className="input h-[50px] rounded-xl border-[1.5px]" /></div>
         <div className="flex flex-col gap-1.5"><label htmlFor="pw2" className="label">Nog een keer</label><input id="pw2" name="password2" type="password" autoComplete="new-password" required className="input h-[50px] rounded-xl border-[1.5px]" /></div>
         {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}

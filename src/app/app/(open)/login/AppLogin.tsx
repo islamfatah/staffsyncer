@@ -13,7 +13,9 @@ export function AppLogin() {
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Goedemorgen!" : hour < 18 ? "Goedemiddag!" : "Goedenavond!";
 
-  async function login(fd: FormData) {
+  async function login(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     setBusy(true);
     setError(null);
     const { error } = await createClient().auth.signInWithPassword({ email: String(fd.get("email")), password: String(fd.get("password")) });
@@ -43,7 +45,7 @@ export function AppLogin() {
         </svg>
         <div className="absolute left-6 top-9"><Logo dark size={24} /></div>
       </div>
-      <form action={login} className="relative -mt-7 flex flex-1 flex-col gap-4 rounded-t-[28px] bg-white px-6 pb-6 pt-7">
+      <form onSubmit={login} className="relative -mt-7 flex flex-1 flex-col gap-4 rounded-t-[28px] bg-white px-6 pb-6 pt-7">
         <div>
           <h1 className="font-condensed text-[30px] font-extrabold tracking-tight leading-tight">{greet}</h1>
           <p className="mt-1.5 text-[15px] text-[#4A5364]">Log in om je rooster te bekijken.</p>
