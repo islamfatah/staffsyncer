@@ -221,7 +221,7 @@ export default function Home() {
 <div style={{ display: "flex", flexWrap: "wrap", gap: "56px", fontSize: "14px" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Product</strong><Link href="#functies" style={{ color: "#C5CBD5" }}>Functies</Link><Link href="#app" style={{ color: "#C5CBD5" }}>Medewerker-app</Link><Link href="#prijzen" style={{ color: "#C5CBD5" }}>Prijzen</Link></div>
 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Account</strong><Link href="/inloggen" style={{ color: "#C5CBD5" }}>Inloggen</Link><Link href="/inloggen?tab=aanmelden" style={{ color: "#C5CBD5" }}>Account aanmaken</Link></div>
-<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Contact</strong><Link href="mailto:support@staffsyncer.com" style={{ color: "#C5CBD5" }}>support@staffsyncer.com</Link><Link href="#" style={{ color: "#C5CBD5" }}>Privacy</Link><Link href="#" style={{ color: "#C5CBD5" }}>Voorwaarden</Link></div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}><strong style={{ color: "#FFFFFF" }}>Contact</strong><Link href="mailto:support@staffsyncer.com" style={{ color: "#C5CBD5" }}>support@staffsyncer.com</Link><Link href="/privacy" style={{ color: "#C5CBD5" }}>Privacy</Link><Link href="/voorwaarden" style={{ color: "#C5CBD5" }}>Voorwaarden</Link></div>
 </div>
 </div>
 <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "18px 24px 28px", boxSizing: "border-box", borderTop: "1px solid #273142", fontSize: "13px", color: "#8A93A2" }}>© 2026 StaffSyncer</div>

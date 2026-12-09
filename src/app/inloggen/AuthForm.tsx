@@ -108,14 +108,14 @@ export function AuthForm() {
               <Field id="s-pw" label="Wachtwoord (min. 8 tekens)" name="password" type="password" autoComplete="new-password" />
               <label className="flex items-start gap-2.5 text-sm text-[#444C5A]">
                 <input type="checkbox" name="terms" className="mt-0.5 h-[18px] w-[18px] accent-brand-700" />
-                Ik ga akkoord met de voorwaarden en het privacybeleid
+                <span>Ik ga akkoord met de <Link href="/voorwaarden" target="_blank" className="font-bold text-brand-700 underline">voorwaarden</Link> en de <Link href="/privacy" target="_blank" className="font-bold text-brand-700 underline">privacyverklaring</Link></span>
               </label>
               {error && <p className="rounded-lg bg-warn-50 px-3 py-2 text-sm text-warn-700">{error}</p>}
               <button disabled={busy} className="btn btn-primary h-[52px] text-[17px] font-extrabold">{busy ? "Bezig…" : "Account aanmaken"}</button>
             </form>
           )}
         </div>
-        <div className="text-[13px] text-[#8A93A2]">© {new Date().getFullYear()} StaffSyncer · <a href="mailto:support@staffsyncer.com" className="text-muted">support@staffsyncer.com</a></div>
+        <div className="text-[13px] text-[#8A93A2]">© {new Date().getFullYear()} StaffSyncer · <Link href="/privacy" className="text-muted">Privacy</Link> · <Link href="/voorwaarden" className="text-muted">Voorwaarden</Link> · <a href="mailto:support@staffsyncer.com" className="text-muted">support@staffsyncer.com</a></div>
       </main>
 
       <aside aria-label="Over StaffSyncer" className="relative hidden min-w-0 flex-[1_1_480px] flex-col justify-center gap-9 overflow-hidden bg-ink px-12 py-14 text-white md:flex">
