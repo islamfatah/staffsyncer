@@ -31,7 +31,7 @@ export async function saveEmployee(_prev: FormState, fd: FormData): Promise<Form
     min_hours: num(fd.get("min_hours")) ?? 0,
     max_hours: contract === "freelancer" && !fd.get("max_hours") ? null : num(fd.get("max_hours")),
     hourly_rate: num(fd.get("hourly_rate")),
-    skills: fd.getAll("skills").map(String).filter((s) => SKILLS.includes(s)),
+    skills: fd.getAll("skills").map(String).filter((s) => (location.skills ?? SKILLS).includes(s)),
     active: id ? fd.get("active") === "on" : true,
   };
 
@@ -104,5 +104,30 @@ async function inviteById(id: string): Promise<{ error?: string; linkedSelf?: bo
     .upsert({ id: data.user.id, org_id: profile.org_id, location_id: location.id, role: "employee", full_name: emp.full_name }, { onConflict: "id" });
   if (pErr) return { error: pErr.message };
   await admin.from("employees").update({ profile_id: data.user.id, invited_at: new Date().toISOString() }).eq("id", emp.id);
+  return {};
+}
+
+export async function addSkill(name: string) {
+  const { supabase, location } = await requireAdmin();
+  const clean = name.trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!clean) return { error: "Vul een naam in" };
+  const current = location.skills ?? SKILLS;
+  if (current.some((s) => s.toLowerCase() === clean.toLowerCase())) return { error: "Bestaat al" };
+  const { error } = await supabase.from("locations").update({ skills: [...current, clean] }).eq("id", location.id);
+  revalidatePath("/medewerkers");
+  revalidatePath("/instellingen");
+  return { error: error?.message };
+}
+
+export async function removeSkill(name: string) {
+  const { supabase, location } = await requireAdmin();
+  const current = location.skills ?? SKILLS;
+  const { error } = await supabase.from("locations").update({ skills: current.filter((s) => s !== name) }).eq("id", location.id);
+  if (error) return { error: error.message };
+  // also take it off everyone who had it
+  const { data: emps } = await supabase.from("employees").select("id, skills").eq("location_id", location.id).contains("skills", [name]);
+  await Promise.all((emps ?? []).map((e) => supabase.from("employees").update({ skills: (e.skills as string[]).filter((s) => s !== name) }).eq("id", e.id)));
+  revalidatePath("/medewerkers");
+  revalidatePath("/instellingen");
   return {};
 }

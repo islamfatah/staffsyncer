@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/PageHeader";
 import { requireAdmin } from "@/lib/session";
-import type { Employee } from "@/lib/types";
+import { SKILLS, type Employee } from "@/lib/types";
 import { EmployeesView } from "./EmployeesView";
 
 export const metadata = { title: "Medewerkers" };
@@ -12,7 +12,7 @@ export default async function MedewerkersPage() {
   return (
     <div>
       <PageHeader eyebrow={`Team · ${employees.length} personen`} title="Medewerkers" />
-      <EmployeesView employees={employees} />
+      <EmployeesView employees={employees} skills={location.skills ?? SKILLS} />
     </div>
   );
 }

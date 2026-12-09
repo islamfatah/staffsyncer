@@ -99,6 +99,7 @@ Heb je `schema.sql` al eerder gedraaid? Draai dan de updates op volgorde in de S
 - `002_pushmeldingen.sql`
 - `003_beschikbaarheid_per_dag.sql`: beschikbaarheid per dag
 - `004_alleen_beheerder_beschikbaarheid.sql`: alleen de beheerder wijzigt beschikbaarheid
+- `005_eigen_taken.sql`: eigen taken ("Kan werken op") per vestiging
 
 ## Lokaal draaien
 

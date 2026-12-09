@@ -1,9 +1,10 @@
 "use client";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import { LoadingDots } from "@/components/LoadingDots";
-import { CONTRACTS, LEVELS, SKILLS, type Employee } from "@/lib/types";
+import { CONTRACTS, LEVELS, type Employee } from "@/lib/types";
 import { IconTrash } from "@/components/icons";
-import { deleteEmployee, inviteEmployee, saveEmployee, type FormState } from "./actions";
+import { addSkill, deleteEmployee, inviteEmployee, removeSkill, saveEmployee, type FormState } from "./actions";
+import { useRouter } from "next/navigation";
 
 const contractStyle: Record<string, string> = {
   vast: "bg-ink text-white",
@@ -12,7 +13,7 @@ const contractStyle: Record<string, string> = {
   freelancer: "bg-white text-ink border-[1.5px] border-dashed border-ink",
 };
 
-export function EmployeesView({ employees }: { employees: Employee[] }) {
+export function EmployeesView({ employees, skills }: { employees: Employee[]; skills: string[] }) {
   const [filter, setFilter] = useState<"all" | "vast" | "flex" | "freelancer">("all");
   const [editing, setEditing] = useState<Employee | null>(null);
   const [pending, start] = useTransition();
@@ -113,12 +114,12 @@ export function EmployeesView({ employees }: { employees: Employee[] }) {
         </div>
       </section>
 
-      <EmployeeForm key={editing?.id ?? "new"} employee={editing} onDone={() => setEditing(null)} />
+      <EmployeeForm key={editing?.id ?? "new"} employee={editing} skills={skills} onDone={() => setEditing(null)} />
     </div>
   );
 }
 
-function EmployeeForm({ employee, onDone }: { employee: Employee | null; onDone: () => void }) {
+function EmployeeForm({ employee, skills, onDone }: { employee: Employee | null; skills: string[]; onDone: () => void }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveEmployee, {});
   const [contract, setContract] = useState(employee?.contract ?? "flex");
 
@@ -161,17 +162,7 @@ function EmployeeForm({ employee, onDone }: { employee: Employee | null; onDone:
           <Field label={contract === "freelancer" ? "Max. uren (leeg = geen)" : "Max. uren p/w"} name="max_hours" type="number" defaultValue={employee?.max_hours != null ? String(employee.max_hours) : contract === "freelancer" ? "" : "24"} />
         </div>
         {contract === "freelancer" && <Field label="Uurtarief (€)" name="hourly_rate" defaultValue={employee?.hourly_rate != null ? String(employee.hourly_rate) : ""} />}
-        <fieldset>
-          <legend className="label mb-2">Kan werken op</legend>
-          <div className="flex flex-wrap gap-2 text-sm">
-            {SKILLS.map((s) => (
-              <label key={s} className="flex min-h-10 items-center gap-1.5 rounded-full bg-[#F0F2F5] px-3">
-                <input type="checkbox" name="skills" value={s} defaultChecked={employee?.skills.includes(s)} className="accent-brand-700" />
-                {s}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <SkillsField skills={skills} selected={employee?.skills ?? []} />
         {employee ? (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="active" value="on" defaultChecked={employee.active} className="h-[18px] w-[18px] accent-brand-700" />
@@ -198,5 +189,83 @@ function Field({ label, name, type = "text", defaultValue, required }: { label: 
       <label htmlFor={name} className="label">{label}</label>
       <input id={name} name={name} type={type} defaultValue={defaultValue} required={required} className="input" min={type === "number" ? 0 : undefined} />
     </div>
+  );
+}
+
+function SkillsField({ skills, selected }: { skills: string[]; selected: string[] }) {
+  const router = useRouter();
+  const [edit, setEdit] = useState(false);
+  const [name, setName] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const add = () =>
+    start(async () => {
+      const r = await addSkill(name);
+      if (r.error) setMsg(r.error);
+      else {
+        setName("");
+        setMsg(null);
+        router.refresh();
+      }
+    });
+
+  return (
+    <fieldset>
+      <div className="mb-2 flex items-center justify-between">
+        <legend className="label">Kan werken op</legend>
+        <button type="button" onClick={() => setEdit((e) => !e)} className="text-[13px] font-semibold text-brand-700">
+          {edit ? "Klaar" : "Taken aanpassen"}
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2 text-sm">
+        {skills.map((s) =>
+          edit ? (
+            <span key={s} className="flex min-h-10 items-center gap-1.5 rounded-full border border-[#D5D9E0] bg-white pl-3 pr-1">
+              {s}
+              <button
+                type="button"
+                aria-label={`${s} verwijderen`}
+                disabled={pending}
+                onClick={() => {
+                  if (confirm(`"${s}" verwijderen? Het verdwijnt ook bij alle medewerkers.`)) start(async () => { await removeSkill(s); router.refresh(); });
+                }}
+                className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-[#F3F5F7] hover:text-ink"
+              >
+                <IconTrash size={14} />
+              </button>
+            </span>
+          ) : (
+            <label key={s} className="flex min-h-10 items-center gap-1.5 rounded-full bg-[#F0F2F5] px-3">
+              <input type="checkbox" name="skills" value={s} defaultChecked={selected.includes(s)} className="accent-brand-700" />
+              {s}
+            </label>
+          ),
+        )}
+        {skills.length === 0 && <span className="text-sm text-muted">Nog geen taken. Voeg er een toe.</span>}
+      </div>
+      {edit && (
+        <div className="mt-2.5 flex gap-2">
+          <label htmlFor="new-skill" className="sr-only">Nieuwe taak</label>
+          <input
+            id="new-skill"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                add();
+              }
+            }}
+            placeholder="Bijv. Koffiecorner"
+            className="input"
+          />
+          <button type="button" disabled={pending || !name.trim()} onClick={add} className="btn btn-dark whitespace-nowrap">
+            + Toevoegen
+          </button>
+        </div>
+      )}
+      {msg && <p className="mt-1.5 text-sm text-warn-700">{msg}</p>}
+    </fieldset>
   );
 }

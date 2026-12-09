@@ -22,6 +22,7 @@ export interface Location {
   city: string | null;
   open_24h: boolean;
   timezone: string;
+  skills: string[] | null;
 }
 
 export interface Profile {
@@ -129,6 +130,7 @@ export const CONTRACTS: { value: Contract; label: string }[] = [
   { value: "freelancer", label: "Freelancer (ZZP)" },
 ];
 
+/** Default tasks; each location can change its own list (locations.skills). */
 export const SKILLS = ["Kassa", "Shop & vullen", "Bake-off", "Wasstraat", "Nachtdienst", "Sleutelhouder"];
 
 export const AVATAR_COLORS = ["#0A0F1A", "#007A56", "#3D6AB0", "#8A2F5A", "#2F7A6B", "#5E6B80", "#9A5B00", "#4B3F99"];

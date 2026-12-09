@@ -384,3 +384,9 @@ create policy ady_self_read on availability_days for select using (employee_id =
 drop policy if exists ad_self on availability_dates;
 drop policy if exists ad_self_read on availability_dates;
 create policy ad_self_read on availability_dates for select using (employee_id = my_employee_id());
+
+-- ---------------------------------------------------------------------
+-- Eigen taken per vestiging
+-- ---------------------------------------------------------------------
+alter table locations add column if not exists skills text[] not null
+  default '{"Kassa","Shop & vullen","Bake-off","Wasstraat","Nachtdienst","Sleutelhouder"}';
