@@ -14,7 +14,7 @@ const NAV = [
   { href: "/instellingen", label: "Instellingen", Icon: IconSettings },
 ];
 
-export function Sidebar({ locationName, userName }: { locationName: string; userName: string }) {
+export function Sidebar({ locationName, userName, excelSoon = false }: { locationName: string; userName: string; excelSoon?: boolean }) {
   const path = usePathname();
   return (
     <nav aria-label="Hoofdmenu" className="flex w-full flex-col gap-1.5 bg-ink px-4 py-6 text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0">
@@ -32,6 +32,7 @@ export function Sidebar({ locationName, userName }: { locationName: string; user
             >
               <Icon />
               {label}
+              {href === "/excel" && excelSoon && <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink">Binnenkort</span>}
             </Link>
           );
         })}
