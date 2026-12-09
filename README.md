@@ -39,12 +39,7 @@ Hij kost niks per keer. De **AI-chat** (`/api/ai/chat`) praat via de Claude API 
 3. Ga naar **Authentication → URL Configuration** en vul in:
    - **Site URL**: je live adres, bijvoorbeeld `https://staffsyncer.netlify.app`
    - **Redirect URLs**: `https://staffsyncer.netlify.app/**` en `http://localhost:3000/**`
-4. Pas onder **Authentication → Emails** de templates aan. Vervang de link in elke template door:
-   - **Confirm signup**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/welkom`
-   - **Invite user**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/app/wachtwoord`
-   - **Reset password**: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/app/wachtwoord`
-
-   Gebruik in de HTML bijvoorbeeld `<a href="...">Klik hier</a>`, met de link hierboven op de plek van de puntjes.
+4. De mailtemplates hoef je niet aan te passen: de app werkt met de standaardmails van Supabase. Wil je ze later in je eigen stijl en vanaf je eigen adres versturen? Koppel dan eigen SMTP (zie de tip hieronder).
 5. Zet onder **Project Settings → API** deze drie dingen klaar: **Project URL**, **anon public key** en **service_role key**.
 
 > Tip: de ingebouwde mail van Supabase verstuurt maar een paar mails per uur. Voor echte klanten koppel je onder **Authentication → SMTP** een eigen mailprovider, bijvoorbeeld Resend of Brevo. Gebruik daarvoor een afzender als `noreply@staffsyncer.com`.

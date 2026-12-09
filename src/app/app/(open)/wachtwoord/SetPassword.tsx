@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/Logo";
@@ -8,6 +8,25 @@ export function SetPassword() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Invite links from Supabase's default e-mail put the session in the URL hash (#access_token=...).
+  useEffect(() => {
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const access_token = hash.get("access_token");
+    const refresh_token = hash.get("refresh_token");
+    if (hash.get("error_description")) {
+      setTimeout(() => setError("Deze link is verlopen of al gebruikt. Vraag je leidinggevende om een nieuwe uitnodiging."), 0);
+      return;
+    }
+    if (access_token && refresh_token) {
+      createClient()
+        .auth.setSession({ access_token, refresh_token })
+        .then(({ error }) => {
+          if (error) setError("Deze link is verlopen. Vraag een nieuwe uitnodiging aan.");
+          window.history.replaceState(null, "", window.location.pathname);
+        });
+    }
+  }, []);
 
   async function save(fd: FormData) {
     const pw = String(fd.get("password"));

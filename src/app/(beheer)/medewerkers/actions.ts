@@ -80,7 +80,7 @@ async function inviteById(id: string): Promise<{ error?: string }> {
   const admin = createAdminClient();
   const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const { data, error } = await admin.auth.admin.inviteUserByEmail(emp.email, {
-    redirectTo: `${site}/auth/callback?next=/app/wachtwoord`,
+    redirectTo: `${site}/app/wachtwoord`,
     data: { full_name: emp.full_name },
   });
   if (error || !data.user) return { error: error?.message ?? "Uitnodigen mislukt" };
