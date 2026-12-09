@@ -390,3 +390,16 @@ create policy ad_self_read on availability_dates for select using (employee_id =
 -- ---------------------------------------------------------------------
 alter table locations add column if not exists skills text[] not null
   default '{"Kassa","Shop & vullen","Bake-off","Wasstraat","Nachtdienst","Sleutelhouder"}';
+
+-- ---------------------------------------------------------------------
+-- Excel-code per dienst
+-- ---------------------------------------------------------------------
+alter table shift_types add column if not exists code text;
+
+-- Fill in codes automatically where the shift name matches
+update shift_types set code = 'KV' where code is null and lower(name) = 'kassa vroeg';
+update shift_types set code = 'BV' where code is null and lower(name) in ('bakkerij vroeg', 'bakery vroeg');
+update shift_types set code = 'KL' where code is null and lower(name) = 'kassa laat';
+update shift_types set code = 'S'  where code is null and lower(name) in ('shop', 'shop dienst', 'shopdienst');
+update shift_types set code = 'N'  where code is null and lower(name) in ('nacht', 'nachtdienst');
+update shift_types set code = 'D'  where code is null and lower(name) in ('dag', 'dagdienst');

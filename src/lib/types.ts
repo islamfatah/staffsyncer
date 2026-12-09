@@ -59,6 +59,7 @@ export interface ShiftType {
   end_time: string;
   color: string;
   sort: number;
+  code: string | null;
 }
 
 export interface Requirement {

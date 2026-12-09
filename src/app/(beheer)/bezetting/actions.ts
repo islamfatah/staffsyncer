@@ -24,12 +24,13 @@ export async function saveShift(fd: FormData) {
   const start_time = String(fd.get("start_time") || "");
   const end_time = String(fd.get("end_time") || "");
   const color = String(fd.get("color") || "#00D49A");
+  const code = String(fd.get("code") || "").trim().toUpperCase().slice(0, 6) || null;
   if (!name || !TIME.test(start_time) || !TIME.test(end_time)) return;
   if (id) {
-    await supabase.from("shift_types").update({ name, start_time, end_time, color }).eq("id", id).eq("location_id", location.id);
+    await supabase.from("shift_types").update({ name, start_time, end_time, color, code }).eq("id", id).eq("location_id", location.id);
   } else {
     const { count } = await supabase.from("shift_types").select("id", { count: "exact", head: true }).eq("location_id", location.id);
-    await supabase.from("shift_types").insert({ location_id: location.id, name, start_time, end_time, color, sort: (count ?? 0) + 1 });
+    await supabase.from("shift_types").insert({ location_id: location.id, name, start_time, end_time, color, code, sort: (count ?? 0) + 1 });
   }
   revalidatePath("/bezetting");
 }

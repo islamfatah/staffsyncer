@@ -66,7 +66,7 @@ export default async function BezettingPage() {
                 <tbody>
                   {shifts.map((sh) => (
                     <tr key={sh.id} className="border-t border-line">
-                      <td className="px-4 py-2.5"><div className="flex items-center gap-2.5"><span className="h-7 w-2 rounded" style={{ background: sh.color }} /><div><div className="font-bold">{sh.name}</div><div className="text-xs text-muted">{hhmm(sh.start_time)} – {hhmm(sh.end_time)}</div></div></div></td>
+                      <td className="px-4 py-2.5"><div className="flex items-center gap-2.5"><span className="h-7 w-2 rounded" style={{ background: sh.color }} /><div><div className="font-bold">{sh.name}</div><div className="text-xs text-muted">{hhmm(sh.start_time)} – {hhmm(sh.end_time)}{sh.code ? ` · ${sh.code}` : ""}</div></div></div></td>
                       {DAY_SHORT.map((d, i) => (
                         <td key={d} className="px-1 py-2 text-center">
                           <label className="sr-only" htmlFor={`req_${sh.id}_${i}`}>{sh.name} {d}</label>
@@ -155,6 +155,7 @@ function ShiftFields({ sh }: { sh?: ShiftType }) {
       <div className="flex flex-col gap-1"><label htmlFor={`n-${k}`} className="label">Naam</label><input id={`n-${k}`} name="name" defaultValue={sh?.name} required placeholder="Bijv. Vroeg" className="input w-32" /></div>
       <div className="flex flex-col gap-1"><label htmlFor={`s-${k}`} className="label">Begin</label><input id={`s-${k}`} name="start_time" type="time" defaultValue={sh ? hhmm(sh.start_time) : "06:00"} required className="input w-28" /></div>
       <div className="flex flex-col gap-1"><label htmlFor={`e-${k}`} className="label">Eind</label><input id={`e-${k}`} name="end_time" type="time" defaultValue={sh ? hhmm(sh.end_time) : "14:00"} required className="input w-28" /></div>
+      <div className="flex flex-col gap-1"><label htmlFor={`x-${k}`} className="label">Excel-code</label><input id={`x-${k}`} name="code" defaultValue={sh?.code ?? ""} placeholder="KV" maxLength={6} className="input w-20 uppercase" /></div>
       <div className="flex flex-col gap-1"><label htmlFor={`c-${k}`} className="label">Kleur</label><input id={`c-${k}`} name="color" type="color" defaultValue={sh?.color ?? "#00D49A"} className="h-11 w-14 rounded-[10px] border border-[#D5D9E0] bg-white p-1" /></div>
     </>
   );
