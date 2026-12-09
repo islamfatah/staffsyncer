@@ -22,7 +22,7 @@ type Settings = {
 
 const ERRORS: Record<string, string> = {
   beheerder: "Esso (of je bedrijf) staat niet toe dat je zelf een externe app koppelt: er is goedkeuring van een beheerder nodig. Vraag de IT-afdeling om StaffSyncer goed te keuren, of gebruik een account dat zelf toegang heeft tot het bestand.",
-  config: "De Microsoft-koppeling is nog niet ingesteld: MS_CLIENT_ID en MS_CLIENT_SECRET ontbreken in Netlify.",
+  config: "De koppeling met Microsoft is nog niet beschikbaar. Mail naar support@staffsyncer.com.",
   state: "De inlogpoging is verlopen. Probeer het nog een keer.",
   "geen-token": "Microsoft gaf geen blijvende toegang terug. Probeer het opnieuw.",
 };
@@ -53,7 +53,7 @@ export function ExcelLink(props: {
 
       <Steps step={step} />
 
-      {step === 0 && <SetupHelp redirectUri={props.redirectUri} />}
+      {step === 0 && <SetupHelp />}
 
       {step === 1 && (
         <section className="card p-6">
@@ -311,12 +311,14 @@ function Analyze({ s, employees, shifts, setMsg }: { s: Settings; employees: { i
   );
 }
 
-function SetupHelp({ redirectUri }: { redirectUri: string }) {
+function SetupHelp() {
   return (
     <section className="card p-6">
-      <h2 className="text-xl font-extrabold">Eerst eenmalig instellen</h2>
-      <p className="mt-2 text-muted">Om met Microsoft te kunnen inloggen heeft StaffSyncer een (gratis) app-registratie nodig. Daarna zet je twee sleutels in Netlify: <code>MS_CLIENT_ID</code> en <code>MS_CLIENT_SECRET</code>.</p>
-      <p className="mt-2 text-sm text-muted">Redirect-URL voor de registratie: <code className="rounded bg-[#F0F2F5] px-1.5 py-0.5">{redirectUri}</code></p>
+      <h2 className="text-xl font-extrabold">Binnenkort beschikbaar</h2>
+      <p className="mt-2 text-muted">
+        De koppeling met Excel in OneDrive wordt op dit moment klaargezet. Vragen? Mail naar{" "}
+        <a href="mailto:support@staffsyncer.com" className="font-semibold text-brand-700 underline">support@staffsyncer.com</a>.
+      </p>
     </section>
   );
 }
